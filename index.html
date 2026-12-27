@@ -876,12 +876,16 @@ section[class*="band-"]{padding:88px 0}
 /* ============================================================
    그림 띠 — 구역마다 화면 끝까지 닿는 삽화가 앞장선다
    ============================================================ */
-.bleed{position:relative;background-size:cover;background-position:center 46%;
-  height:clamp(240px,33vw,460px)}
-.bleed.tall{height:clamp(300px,42vw,580px)}
+.bleed{position:relative;overflow:hidden;height:clamp(300px,38vw,520px)}
+.bleed.tall{height:clamp(360px,50vw,660px)}
+.bleed-ph{position:absolute;left:0;right:0;top:-14%;bottom:-14%;
+  background-size:cover;background-position:center 46%;
+  will-change:transform;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.bleed-ph{top:0;bottom:0;transform:none !important}}
+.no-js .bleed-ph{top:0;bottom:0}
 section.lead-img{padding-top:0}
 section.lead-img > .wrap{padding-top:clamp(44px,5.4vw,80px)}
-.bleed::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none}
+.bleed::after{content:"";position:absolute;inset:auto 0 0 0;height:19%;pointer-events:none;z-index:1}
 .band-cream .bleed::after{background:linear-gradient(180deg,rgba(251,246,238,0) 0%,#FBF6EE 100%)}
 .band-white .bleed::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#FFFFFF 100%)}
 .band-sky .bleed::after{background:linear-gradient(180deg,rgba(234,241,253,0) 0%,#EAF1FD 100%)}
@@ -1261,7 +1265,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 기관 소개 ===================== -->
 <section id="about" class="band-cream lead-img">
-  <div class="bleed tall" style="background-image:url(img/02_prevent.webp)" role="img" aria-label=""></div>
+  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/02_prevent.webp)"></div></div>
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">About</span>
@@ -1572,7 +1576,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 교육 과정 ===================== -->
 <section id="programs" class="principles band-cream lead-img">
-  <div class="bleed tall" style="background-image:url(img/03_training.webp)" role="img" aria-label=""></div>
+  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/03_training.webp)"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Programs</span>
@@ -1879,7 +1883,7 @@ LEE-HIDDEN-END -->
   </div>
 </section>
 <section id="therapy" class="band-white lead-img">
-  <div class="bleed" style="background-image:url(img/04_child.webp)" role="img" aria-label=""></div>
+  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/04_child.webp)"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">For Children</span>
@@ -2073,7 +2077,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 로드맵 ===================== -->
 <section id="roadmap" class="band-sky lead-img">
-  <div class="bleed" style="background-image:url(img/09_complete.webp)" role="img" aria-label=""></div>
+  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/09_complete.webp)"></div></div>
   <div class="wrap grid g2" style="align-items:start;gap:48px">
     <div>
       <div class="sec-head" style="margin-bottom:26px">
@@ -2177,7 +2181,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 도구 ===================== -->
 <section id="tools" class="tools band-ink lead-img">
-  <div class="bleed" style="background-image:url(img/05_record.webp)" role="img" aria-label=""></div>
+  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/05_record.webp)"></div></div>
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">Tools</span>
@@ -2257,7 +2261,7 @@ LEE-HIDDEN-END -->
   </div>
 </section>
 <section id="legal" class="band-cream lead-img">
-  <div class="bleed tall" style="background-image:url(img/06_legal.webp)" role="img" aria-label=""></div>
+  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/06_legal.webp)"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Legal &amp; Ethics</span>
@@ -2428,7 +2432,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 자료실 ===================== -->
 <section id="library" class="principles band-white lead-img">
-  <div class="bleed tall" style="background-image:url(img/08_library.webp)" role="img" aria-label=""></div>
+  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/08_library.webp)"></div></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Library</span>
@@ -2740,7 +2744,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== CTA + 문의 ===================== -->
 <section id="contact" class="band-amber lead-img">
-  <div class="bleed" style="background-image:url(img/07_consult.webp)" role="img" aria-label=""></div>
+  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/07_consult.webp)"></div></div>
   <div class="wrap">
     <div class="cta">
       <h2>우리 기관에 맞는 대응 체계부터 점검해 보세요</h2>
@@ -3130,6 +3134,60 @@ setTimeout(function(){
   document.addEventListener('keydown',onKey);
   /* 그림이 끝내 뜨지 않아도 화면이 잠기지 않게 */
   setTimeout(close,6000);
+})();
+</script>
+<script>
+/* 그림 띠 — 스크롤에 따라 안쪽 그림이 흘러 장면이 이어진다 */
+(function(){
+  var reduce=false;
+  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce) return;
+
+  var all=[].slice.call(document.querySelectorAll('.bleed'));
+  if(!all.length) return;
+  var live=[], raf=0;
+
+  function measure(el){
+    var ph=el.querySelector('.bleed-ph');
+    if(!ph) return null;
+    return {el:el, ph:ph, span:0, top:0, h:0};
+  }
+  var items=all.map(measure).filter(Boolean);
+
+  function draw(){
+    raf=0;
+    var vh=window.innerHeight;
+    for(var i=0;i<live.length;i++){
+      var it=live[i], r=it.el.getBoundingClientRect();
+      /* 띠가 화면을 지나는 동안 0 → 1 */
+      var p=(vh-r.top)/(vh+r.height);
+      if(p<0)p=0; else if(p>1)p=1;
+      /* 위아래로 남겨 둔 14% 안에서만 흐른다 */
+      var travel=r.height*0.28;
+      it.ph.style.transform='translate3d(0,'+((0.5-p)*travel).toFixed(1)+'px,0)';
+    }
+  }
+  function tick(){ if(!raf) raf=requestAnimationFrame(draw); }
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      for(var i=0;i<es.length;i++){
+        var it=items.filter(function(x){return x.el===es[i].target;})[0];
+        if(!it) continue;
+        var at=live.indexOf(it);
+        if(es[i].isIntersecting){ if(at<0) live.push(it); }
+        else if(at>=0){ live.splice(at,1); }
+      }
+      tick();
+    },{rootMargin:'140px 0px 140px 0px'});
+    items.forEach(function(it){ io.observe(it.el); });
+  } else {
+    live=items.slice();
+  }
+
+  addEventListener('scroll',tick,{passive:true});
+  addEventListener('resize',tick,{passive:true});
+  tick();
 })();
 </script>
 </body>
