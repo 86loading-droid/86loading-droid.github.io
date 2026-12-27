@@ -471,7 +471,7 @@ footer a:hover{color:#fff}
 
 /* ========== 위기 대응 아크 — 스크롤 구동 장면 ========== */
 .arc{padding:0;background:#061634}
-.arc-apron{height:clamp(84px,11svh,150px);background:linear-gradient(180deg,#04102A 0%,#0C1D3B 26%,#2E4873 56%,#8FA3C0 82%,var(--bg) 100%)}
+.arc-apron{height:clamp(84px,11svh,150px);background:linear-gradient(180deg,#04102A 0%,#0C1D3B 26%,#2E4873 56%,#8FA3C0 82%,#FFFFFF 100%)}
 .arc-stage{height:520svh;position:relative}
 .arc-sticky{position:sticky;top:0;height:100svh;overflow:hidden;
   background:
@@ -749,6 +749,129 @@ details[open] summary::before{background:var(--brand);color:#fff}
 details summary::after{transition:transform .25s var(--e-pop),color .2s var(--e-state)}
 details[open] summary::after{transform:rotate(180deg)}
 details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20px;padding-left:0;padding-right:0}
+
+/* ============================================================
+   그림 공통 — 따뜻한 종이 바탕 위의 절제된 색
+   ============================================================ */
+:root{
+  --i-paper:#FBF6EE; --i-paper2:#F1E6D6; --i-wood:#E8C9A0; --i-wood2:#D2A878;
+  --i-line:#DCC9AE; --i-skin:#F2D2B3; --i-skin2:#E0B894; --i-hair:#3F332C;
+  --i-leaf:#A9C0A6; --i-leaf2:#8EA98C; --i-air:#EAF1FD; --i-mute:#9FB3CE;
+}
+
+/* ============================================================
+   여는 인트로 — 첫 방문에 한 번, 그림 위로 글이 떠오른다
+   ============================================================ */
+.intro{display:none}
+.js .intro.on{display:flex;position:fixed;inset:0;z-index:9999;
+  align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(900px 620px at 50% 38%, #FFFCF6 0%, var(--i-paper) 52%, var(--i-paper2) 100%)}
+.js .intro.off{opacity:0;transition:opacity .62s var(--e-in);pointer-events:none}
+.intro-in{width:min(660px,100%);text-align:center}
+.intro-art{display:block;width:100%;height:auto;
+  animation:introArt 1s var(--e-in) both}
+.intro-in p{margin:0;word-break:keep-all}
+.il1{font-size:13px;font-weight:800;letter-spacing:.18em;color:#B87B0A;margin-top:18px !important;
+  animation:introUp .85s var(--e-in) .42s both}
+.il2{font-size:clamp(23px,4.4vw,34px);font-weight:800;letter-spacing:-.035em;color:#17283C;
+  margin-top:10px !important;animation:introUp .9s var(--e-in) .62s both}
+.il3{font-size:13.5px;font-weight:700;letter-spacing:.1em;color:#7E93AC;
+  margin-top:14px !important;animation:introUp .85s var(--e-in) .86s both}
+@keyframes introArt{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes introUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.intro-skip{position:absolute;right:20px;bottom:20px;background:transparent;border:1px solid var(--i-line);
+  color:#8A7B66;font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:999px;
+  cursor:pointer;transition:background .2s var(--e-state),color .2s var(--e-state)}
+.intro-skip:hover{background:#fff;color:#5B4F40}
+@media(max-width:560px){
+  .intro-skip{right:14px;bottom:14px}
+  .il1{font-size:11.5px;letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){.js .intro.on{display:none}}
+
+/* 모든 도해를 같은 종이 위에 올려 한 식구로 보이게 한다 */
+.fig{background:linear-gradient(180deg,#FDFAF4 0%,#FBF6EE 100%);
+  border:1px solid #EFE4D2;border-radius:24px;padding:26px 24px;
+  box-shadow:0 1px 0 #fff inset, 0 10px 30px rgba(107,91,69,.055)}
+.fig-cap{margin-top:14px}
+@media(max-width:820px){.fig{padding:18px 14px;border-radius:18px}}
+
+/* 섹션 삽화 — 도해와 같은 종이, 같은 색 */
+.vig{display:block;width:100%;height:auto}
+.vigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 28px}
+@media(max-width:900px){.vigrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.vigrid{grid-template-columns:1fr}}
+.vcard{background:linear-gradient(180deg,#FDFAF4 0%,#FBF6EE 100%);
+  border:1px solid #EFE4D2;border-radius:20px;padding:16px 16px 14px;text-align:center}
+.vcard b{display:block;margin:10px 0 4px;font-size:15.5px;letter-spacing:-.02em;color:#1E2F45}
+.vcard span{display:block;font-size:12.5px;color:var(--muted);word-break:keep-all;line-height:1.5}
+
+/* ============================================================
+   이어지는 띠 — 구역마다 제 색을 끝까지 깔아 끊김 없이 맞붙인다
+   ============================================================ */
+.band-cream{background:#FBF6EE}
+.band-white{background:#FFFFFF}
+.band-sky{background:#EAF1FD}
+.band-ink{background:#061634}
+.band-cobalt{background:linear-gradient(160deg,#0B4DA2 0%,#0A3F86 100%)}
+.band-amber{background:linear-gradient(160deg,#F0A91B 0%,#E09110 100%)}
+section[class*="band-"]{padding:88px 0}
+@media(max-width:680px){section[class*="band-"]{padding:58px 0}}
+
+/* 띠가 바뀌는 자리에 선을 긋지 않는다 — 색으로만 나뉜다 */
+.band-cream + .band-cream,.band-white + .band-white{padding-top:0}
+
+/* 어두운 띠 위의 글 */
+.band-ink,.band-cobalt{color:#E6EDF7}
+.band-ink .sec-head h2,.band-cobalt .sec-head h2{color:#fff}
+.band-ink .sec-head p,.band-cobalt .sec-head p{color:#AFC6E4}
+.band-ink .tag,.band-cobalt .tag{background:rgba(255,255,255,.12);color:#CBDDF6}
+.band-ink .card,.band-cobalt .card,.band-ink .pri,.band-cobalt .pri{
+  background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none}
+.band-ink .card h3,.band-cobalt .card h3,.band-ink .pri h3,.band-cobalt .pri h3{color:#fff}
+.band-ink .card p,.band-cobalt .card p,.band-ink .pri p,.band-cobalt .pri p,
+.band-ink .ul li,.band-cobalt .ul li{color:#B9CCE6}
+.band-cobalt label{color:#CBDDF6}
+.band-cobalt input,.band-cobalt select,.band-cobalt textarea{
+  background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.3);color:#1E2F45}
+.band-cobalt .btn-primary{background:var(--accent);color:#2A1C00}
+.band-cobalt .btn-primary:hover{background:#F5B942}
+
+/* 앰버 띠 위의 글 */
+.band-amber{color:#3A2600}
+.band-amber .sec-head h2{color:#2A1C00}
+.band-amber .sec-head p{color:#6B4A00}
+.band-amber .tag{background:rgba(42,28,0,.14);color:#4A3200}
+.band-amber .card{background:#fff;border-color:rgba(42,28,0,.12)}
+.band-amber .btn-primary{background:#17283C;color:#fff}
+.band-amber .btn-primary:hover{background:#061634}
+.band-amber .btn-ghost{background:rgba(255,255,255,.9);border-color:rgba(42,28,0,.18);color:#2A1C00}
+
+/* 띠 안의 도해는 제 카드를 버리고 띠에 녹는다 */
+.band-cream .fig{background:transparent;border:0;box-shadow:none;padding:0}
+.band-white .fig,.band-sky .fig{background:linear-gradient(180deg,#FDFAF4 0%,#FBF6EE 100%)}
+.band-ink .fig,.band-cobalt .fig{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12);box-shadow:none}
+.band-ink .fig-cap,.band-cobalt .fig-cap{color:#9FB7D6}
+.band-cream .vcard{background:#fff;border-color:#EFE4D2}
+
+/* 제목을 키운다 */
+.sec-head{max-width:880px}
+.sec-head h2{font-size:clamp(28px,4.2vw,50px);line-height:1.16;letter-spacing:-.04em;margin:12px 0 16px}
+.sec-head p{font-size:16.5px}
+@media(max-width:680px){.sec-head h2{font-size:clamp(25px,7vw,34px)}}
+
+/* 화면 밖으로 흘러나가는 큰 글자 띠 */
+.flow{overflow:hidden;padding:0;line-height:1}
+.flow-in{display:flex;width:max-content;animation:flowrun 34s linear infinite}
+.flow-in span{display:block;white-space:nowrap;font-weight:800;letter-spacing:-.045em;
+  font-size:clamp(46px,9vw,124px);padding:22px 0 26px}
+.flow-in span i{font-style:normal;padding:0 .32em}
+@keyframes flowrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.flow-in{animation:none}}
+.flow.band-amber .flow-in span{color:#fff;-webkit-text-stroke:0}
+.flow.band-amber .flow-in span i:nth-child(even){color:#2A1C00}
+.flow.band-ink .flow-in span{color:#17304F}
+.flow.band-ink .flow-in span i:nth-child(even){color:var(--accent)}
 </style>
 </head>
 <body>
@@ -792,7 +915,90 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
 <main id="top">
 
 <!-- ===================== 히어로 ===================== -->
-<section class="gapsec" id="opening" aria-labelledby="opening-title">
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <svg class="intro-art" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <ellipse cx="280" cy="378" rx="226" ry="11" fill="#6B5B45" opacity=".10"/>
+
+      <!-- 지붕 -->
+      <path d="M54 118 L270 38 Q280 34 290 38 L506 118 Z" fill="var(--i-wood)"/>
+      <path d="M54 118 L270 38 Q280 34 290 38 L506 118 Z" fill="none" stroke="var(--i-wood2)" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="221" y="62" width="118" height="30" rx="15" fill="var(--accent)"/>
+      <text x="280" y="82" font-size="15" font-weight="800" fill="#2A1C00" text-anchor="middle" letter-spacing="3">교실</text>
+
+      <!-- 벽 -->
+      <rect x="82" y="116" width="396" height="252" rx="18" fill="var(--i-paper)" stroke="var(--i-line)" stroke-width="2.6"/>
+      <!-- 방 안 -->
+      <rect x="100" y="134" width="360" height="216" rx="12" fill="var(--i-air)"/>
+      <line x1="100" y1="322" x2="460" y2="322" stroke="#C6D9F2" stroke-width="2.6"/>
+
+      <!-- 책상과 넘어진 의자 -->
+      <g>
+        <rect x="112" y="252" width="86" height="9" rx="4.5" fill="#D9BE98"/>
+        <rect x="119" y="261" width="7" height="61" rx="3.5" fill="#C7A77E"/>
+        <rect x="184" y="261" width="7" height="61" rx="3.5" fill="#C7A77E"/>
+        <g transform="rotate(-72 150 306)">
+          <rect x="132" y="286" width="42" height="8" rx="4" fill="#C7A77E"/>
+          <rect x="134" y="294" width="6" height="28" rx="3" fill="#B9966C"/>
+          <rect x="166" y="294" width="6" height="28" rx="3" fill="#B9966C"/>
+          <rect x="132" y="262" width="7" height="26" rx="3.5" fill="#C7A77E"/>
+        </g>
+      </g>
+
+      <!-- 교사 — 한 걸음 물러서서 손은 낮게 -->
+      <g>
+        <path d="M206 322 L210 226 Q228 213 246 226 L250 322 Z" fill="var(--brand)"/>
+        <path d="M212 322 L246 322 L247 300 L211 300 Z" fill="#083B80"/>
+        <path d="M245 242 Q263 256 269 280" stroke="var(--i-skin)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="270" cy="286" r="9.5" fill="var(--i-skin)"/>
+        <path d="M211 242 Q198 266 201 290" stroke="var(--i-skin)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="228" cy="184" r="23" fill="var(--i-skin)"/>
+        <path d="M205 184 a23 23 0 0 1 46 0 l0 6 q-6 -12 -23 -12 t-23 12 z" fill="var(--i-hair)"/>
+        <path d="M205 184 q-4 18 0 30 q-9 -14 -6 -30 z" fill="var(--i-hair)"/>
+        <path d="M251 184 q4 18 0 30 q9 -14 6 -30 z" fill="var(--i-hair)"/>
+      </g>
+
+      <!-- 아동 — 격해진 상태 -->
+      <g>
+        <path d="M296 322 L300 248 Q315 237 330 248 L334 322 Z" fill="var(--accent)"/>
+        <path d="M302 322 L332 322 L333 302 L301 302 Z" fill="#C4860C"/>
+        <path d="M303 258 Q288 236 284 214" stroke="var(--i-skin)" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <path d="M329 258 Q345 237 350 216" stroke="var(--i-skin)" stroke-width="11" stroke-linecap="round" fill="none"/>
+        <circle cx="315" cy="212" r="19" fill="var(--i-skin)"/>
+        <path d="M296 211 a19 19 0 0 1 38 0 q-6 -10 -19 -10 t-19 10 z" fill="var(--i-hair)"/>
+        <g stroke="#E8A317" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M291 184 l-8 -10"/><path d="M315 176 l0 -12"/><path d="M339 184 l8 -10"/>
+        </g>
+      </g>
+
+      <!-- 지켜보는 아이 둘 -->
+      <g>
+        <path d="M376 322 L379 262 Q391 253 403 262 L406 322 Z" fill="#BFD0E6"/>
+        <circle cx="391" cy="240" r="15" fill="var(--i-skin2)"/>
+        <path d="M376 239 a15 15 0 0 1 30 0 q-5 -8 -15 -8 t-15 8 z" fill="#4C3F36"/>
+        <path d="M415 322 L418 272 Q429 264 440 272 L443 322 Z" fill="#D2DEED"/>
+        <circle cx="429" cy="252" r="13" fill="var(--i-skin2)"/>
+        <path d="M416 251 a13 13 0 0 1 26 0 q-4 -7 -13 -7 t-13 7 z" fill="#4C3F36"/>
+        <text x="391" y="214" font-size="21" font-weight="800" fill="#8FA7C4" text-anchor="middle">?</text>
+      </g>
+
+      <!-- 바깥 수풀 -->
+      <g>
+        <circle cx="54" cy="348" r="24" fill="var(--i-leaf)"/>
+        <circle cx="26" cy="360" r="15" fill="var(--i-leaf2)"/>
+        <circle cx="84" cy="358" r="16" fill="var(--i-leaf2)"/>
+        <circle cx="506" cy="350" r="22" fill="var(--i-leaf)"/>
+        <circle cx="534" cy="360" r="14" fill="var(--i-leaf2)"/>
+      </g>
+    </svg>
+    <p class="il1">예방이 끝나는 자리</p>
+    <p class="il2">그 순간, 무엇을 할 수 있는가</p>
+    <p class="il3">세이프스텝 · SAFESTEP</p>
+  </div>
+  <button class="intro-skip" type="button" id="introSkip">건너뛰기</button>
+</div>
+
+<section class="gapsec band-cream" id="opening" aria-labelledby="opening-title">
   <div class="wrap">
     <div class="gap-top">
       <span class="eyebrow">긍정적 행동지원(PBS) 이후의 공백기</span>
@@ -807,7 +1013,7 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
       <svg class="gapsvg gap-wide rvsvg" viewBox="0 0 1016 320" preserveAspectRatio="xMidYMid meet"
            role="img" aria-labelledby="gaptitle gapdesc">
         <title id="gaptitle">위기의 시간선 위에서 긍정적 행동지원이 맡는 구간과 비어 있던 구간</title>
-        <desc id="gapdesc">왼쪽부터 평상시, 예방과 환경 조정, 위기의 순간, 개입 이후, 다시 평상시 순으로 놓인 시간선입니다. 긍정적 행동지원은 평상시와 예방 구간을 맡고, 위기의 순간과 개입 이후 두 구간은 비어 있습니다. 세이프스텝 연수가 그 두 구간을 채웁니다.</desc>
+        <desc id="gapdesc">왼쪽부터 평상시, 예방과 환경 조정, 위기의 순간, 개입 이후, 복귀 및 환류 순으로 놓인 시간선입니다. 긍정적 행동지원은 평상시와 예방 구간을 맡고, 위기의 순간과 개입 이후 두 구간은 비어 있습니다. 세이프스텝 연수가 그 두 구간을 채웁니다.</desc>
 
         <!-- 시간선 -->
         <line x1="40" y1="150" x2="996" y2="150" stroke="#C9D6E8" stroke-width="2"/>
@@ -846,9 +1052,10 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
         </g>
 
         <!-- 5 다시 평상시 -->
-        <rect x="876" y="118" width="86" height="64" rx="12" fill="#E7EEF8"/>
-        <text x="919" y="146" font-size="14" font-weight="700" fill="#51657F" text-anchor="middle">다시</text>
-        <text x="919" y="166" font-size="14" font-weight="700" fill="#51657F" text-anchor="middle">평상시</text>
+        <rect x="872" y="112" width="102" height="76" rx="12" fill="#E7EEF8"/>
+        <text x="923" y="140" font-size="14" font-weight="700" fill="#51657F" text-anchor="middle">복귀 및</text>
+        <text x="923" y="159" font-size="14" font-weight="700" fill="#51657F" text-anchor="middle">환류</text>
+        <text x="923" y="178" font-size="11" fill="#8CA0B8" text-anchor="middle">계획이 바뀐다</text>
 
         <!-- 위쪽 괄호 — 긍정적 행동지원이 맡는 구간 -->
         <path d="M40 78 L40 62 L450 62 L450 78" fill="none" stroke="var(--brand)" stroke-width="2"/>
@@ -909,7 +1116,7 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
 
         <rect x="76" y="614" width="306" height="64" rx="12" fill="#E7EEF8"/>
         <circle cx="46" cy="646" r="7" fill="#C9D6E8"/>
-        <text x="100" y="641" font-size="17" font-weight="700" fill="#51657F">다시 평상시</text>
+        <text x="100" y="641" font-size="17" font-weight="700" fill="#51657F">복귀 및 환류</text>
         <text x="100" y="664" font-size="13.5" fill="#7E93AC">계획이 바뀐 채로 돌아간다</text>
       </svg>
     </div>
@@ -927,7 +1134,7 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
   </div>
 </section>
 
-<section class="hero">
+<section class="hero band-white">
   <div class="wrap">
     <div class="hero-top">
       <span class="eyebrow">두 개의 대영역 · 근거기반 실제(EBP) · 최소제한 원칙</span>
@@ -963,7 +1170,7 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
       <div class="rail rail2" aria-hidden="true"></div>
 
       <div class="dual">
-        <section class="dom d1">
+        <section class="dom d1 band-white">
           <header class="dom-head">
             <h3>종사자 교육</h3>
             <p class="whom">특수교사 &middot; 특수교육실무원 &middot; 사회복지사 &middot; 생활지도원 &middot; 치료사 &middot; 활동지원사</p>
@@ -1000,7 +1207,7 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
           </div>
         </section>
 
-        <section class="dom d2">
+        <section class="dom d2 band-white">
           <header class="dom-head">
             <h3>장애아동 지원</h3>
             <!-- LEE-HIDDEN-ORIG: <p class="whom">도전행동 &middot; 의사소통 &middot; 인지 &middot; 건강 영역에서 지원이 필요한 장애 학생</p> -->
@@ -1088,12 +1295,76 @@ LEE-HIDDEN-END -->
 </div>
 
 <!-- ===================== 기관 소개 ===================== -->
-<section id="about">
+<section id="about" class="band-cream">
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">About</span>
       <h2>우리는 &lsquo;제압하는 법&rsquo;이 아니라<br>&lsquo;쓰지 않는 법&rsquo;을 먼저 가르칩니다</h2>
       <p>신체적 개입 훈련의 목표는 개입 기술의 숙달이 아니라 개입 발생 빈도의 감소입니다. 모든 과정은 예방 중심 설계, 법적·윤리적 정당성, 데이터 기반 사후 검토라는 세 축 위에서 운영됩니다.</p>
+    </div>
+
+    <div class="vigrid">
+      <div class="vcard">
+        <svg class="vig rvsvg" viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+          <rect x="16" y="24" width="168" height="84" rx="14" fill="var(--i-air)"/>
+          <rect x="30" y="38" width="38" height="12" rx="6" fill="var(--brand)"/>
+          <rect x="74" y="38" width="38" height="12" rx="6" fill="#8FB6E9"/>
+          <rect x="118" y="38" width="38" height="12" rx="6" fill="#C2D7F2"/>
+          <circle cx="62" cy="80" r="15" fill="var(--i-skin)"/>
+          <path d="M47 79 a15 15 0 0 1 30 0 q-5 -8 -15 -8 t-15 8 z" fill="var(--i-hair)"/>
+          <path d="M48 108 L50 92 Q62 85 74 92 L76 108 Z" fill="var(--brand)"/>
+          <circle cx="124" cy="84" r="13" fill="var(--i-skin2)"/>
+          <path d="M111 83 a13 13 0 0 1 26 0 q-4 -7 -13 -7 t-13 7 z" fill="#4C3F36"/>
+          <path d="M112 108 L114 95 Q124 89 134 95 L136 108 Z" fill="#BFD0E6"/>
+          <circle cx="124" cy="84" r="25" fill="none" stroke="#9FC2F4" stroke-width="2" stroke-dasharray="4 5"/>
+        </svg>
+        <b>예방 우선</b>
+        <span>선행사건 조정과 일과 예측성으로 대부분을 막습니다</span>
+      </div>
+      <div class="vcard">
+        <svg class="vig rvsvg" viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+          <rect x="16" y="24" width="168" height="84" rx="14" fill="#FFF6E4"/>
+          <path d="M34 96 L166 96" stroke="#E6D3AE" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M34 46 L166 46" stroke="#C0392B" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+          <text x="166" y="40" font-size="10" font-weight="800" fill="#C0392B" text-anchor="end">한도</text>
+          <rect x="58" y="32" width="30" height="64" rx="6" fill="#F0DDB6"/>
+          <g stroke="#C0392B" stroke-width="2.6" stroke-linecap="round">
+            <path d="M67 60 l12 12"/><path d="M79 60 l-12 12"/>
+          </g>
+          <rect x="112" y="64" width="30" height="32" rx="6" fill="var(--accent)"/>
+          <path d="M120 78 l5 5 L136 72" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <b>최소제한</b>
+        <span>최소 강도와 최단 시간, 위해가 사라지면 즉시 종료</span>
+      </div>
+      <div class="vcard">
+        <svg class="vig rvsvg" viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+          <rect x="16" y="24" width="168" height="84" rx="14" fill="var(--i-air)"/>
+          <rect x="58" y="36" width="84" height="62" rx="8" fill="#fff" stroke="#BBD2F0" stroke-width="2"/>
+          <g stroke="#BBD2F0" stroke-width="3" stroke-linecap="round">
+            <path d="M70 52 L118 52"/><path d="M70 64 L130 64"/><path d="M70 76 L112 76"/>
+          </g>
+          <circle cx="132" cy="86" r="16" fill="var(--brand)"/>
+          <path d="M124 86 l6 6 L141 79" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <b>법령 준수</b>
+        <span>허용 범위와 금지 사항을 조문으로 구분합니다</span>
+      </div>
+      <div class="vcard">
+        <svg class="vig rvsvg" viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+          <rect x="16" y="24" width="168" height="84" rx="14" fill="var(--i-air)"/>
+          <path d="M36 92 L164 92" stroke="#C6D9F2" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M36 92 L36 36" stroke="#C6D9F2" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="wipe" d="M44 50 C 70 52 86 64 104 74 C 122 84 140 86 158 84"
+                fill="none" stroke="var(--brand)" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="44" cy="50" r="4.5" fill="var(--accent)"/>
+          <circle cx="104" cy="74" r="4.5" fill="var(--accent)"/>
+          <circle cx="158" cy="84" r="5.5" fill="var(--accent)"/>
+          <text x="164" y="72" font-size="10" font-weight="800" fill="#B87B0A" text-anchor="end">감소</text>
+        </svg>
+        <b>데이터 기반</b>
+        <span>사건 기록을 쌓아 기관 단위 개입률 감소를 봅니다</span>
+      </div>
     </div>
 
     <div class="grid g4">
@@ -1288,7 +1559,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 서비스 영역 ===================== -->
-<section id="services">
+<section id="services" class="band-white">
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">Services</span>
@@ -1334,7 +1605,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 교육 과정 ===================== -->
-<section id="programs" class="principles">
+<section id="programs" class="principles band-cream">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Programs</span>
@@ -1634,7 +1905,13 @@ LEE-HIDDEN-END -->
 
 
 <!-- ===================== 치료 프로그램 ===================== -->
-<section id="therapy">
+<section class="flow band-ink" aria-hidden="true">
+  <div class="flow-in">
+    <span><i>예방</i>·<i>방어</i>·<i>사후 관리</i>·<i>예방</i>·<i>방어</i>·<i>사후 관리</i>·</span>
+    <span><i>예방</i>·<i>방어</i>·<i>사후 관리</i>·<i>예방</i>·<i>방어</i>·<i>사후 관리</i>·</span>
+  </div>
+</section>
+<section id="therapy" class="band-white">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">For Children</span>
@@ -1827,7 +2104,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 로드맵 ===================== -->
-<section id="roadmap">
+<section id="roadmap" class="band-sky">
   <div class="wrap grid g2" style="align-items:start;gap:48px">
     <div>
       <div class="sec-head" style="margin-bottom:26px">
@@ -1997,7 +2274,13 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 법·윤리 ===================== -->
-<section id="legal">
+<section class="flow band-amber" aria-hidden="true">
+  <div class="flow-in">
+    <span><i>어디까지 허용되는가</i>·<i>무엇이 금지되는가</i>·<i>어디까지 허용되는가</i>·<i>무엇이 금지되는가</i>·</span>
+    <span><i>어디까지 허용되는가</i>·<i>무엇이 금지되는가</i>·<i>어디까지 허용되는가</i>·<i>무엇이 금지되는가</i>·</span>
+  </div>
+</section>
+<section id="legal" class="band-cream">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Legal &amp; Ethics</span>
@@ -2167,7 +2450,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 자료실 ===================== -->
-<section id="library" class="principles">
+<section id="library" class="principles band-white">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Library</span>
@@ -2217,12 +2500,31 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 회원가입 ===================== -->
-<section id="member">
+<section id="member" class="band-cobalt">
   <div class="wrap" style="max-width:900px">
     <div class="sec-head center">
       <span class="tag">Membership</span>
       <h2>자료실 이용 신청</h2>
       <p>서식은 특수교육 및 장애인 지원 현장의 종사자에게 무료로 제공합니다. 신청해 주시면 관리자 확인 후 영업일 기준 2일 이내에 승인 코드를 이메일로 보내드립니다.</p>
+    </div>
+
+    <div class="fig" style="max-width:420px;margin:0 auto 26px">
+      <svg class="vig rvsvg" viewBox="0 0 320 150" aria-hidden="true" focusable="false">
+        <rect x="26" y="20" width="118" height="112" rx="10" fill="#fff" stroke="#DCC9AE" stroke-width="2"/>
+        <g stroke="#CBDCF3" stroke-width="4" stroke-linecap="round">
+          <path d="M44 44 L116 44"/><path d="M44 60 L126 60"/><path d="M44 76 L104 76"/><path d="M44 92 L120 92"/>
+        </g>
+        <rect x="44" y="106" width="48" height="12" rx="6" fill="var(--brand)"/>
+        <g class="wipe" stroke="#9FB3CE" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <path d="M152 76 L182 76" marker-end="url(#mbar)"/>
+        </g>
+        <rect x="192" y="40" width="104" height="72" rx="10" fill="var(--i-paper)" stroke="#DCC9AE" stroke-width="2"/>
+        <path d="M192 48 L244 82 L296 48" fill="none" stroke="#DCC9AE" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="286" cy="44" r="15" fill="var(--accent)"/>
+        <path d="M279 44 l5 5 L294 38" stroke="#2A1C00" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><marker id="mbar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#9FB3CE"/></marker></defs>
+      </svg>
+      <p class="fig-cap">신청하시면 관리자 확인 후 영업일 기준 2일 이내에 승인 코드를 이메일로 보내드립니다.</p>
     </div>
 
     <div class="member">
@@ -2273,7 +2575,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 블로그 ===================== -->
-<section id="blog">
+<section id="blog" class="band-cream">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Insights</span>
@@ -2299,7 +2601,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== 전문 인력 ===================== -->
-<section id="team" class="principles">
+<section id="team" class="principles band-white">
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">Team</span>
@@ -2428,7 +2730,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== FAQ ===================== -->
-<section id="faq">
+<section id="faq" class="band-sky">
   <div class="wrap" style="max-width:840px">
     <div class="sec-head center">
       <span class="tag">FAQ</span>
@@ -2459,7 +2761,7 @@ LEE-HIDDEN-END -->
 </section>
 
 <!-- ===================== CTA + 문의 ===================== -->
-<section id="contact" style="padding-top:0">
+<section id="contact" class="band-amber">
   <div class="wrap">
     <div class="cta">
       <h2>우리 기관에 맞는 대응 체계부터 점검해 보세요</h2>
@@ -2819,6 +3121,36 @@ setTimeout(function(){
       figs.forEach(function(f){fo.observe(f);});
     }
   }
+})();
+</script>
+<script>
+/* 여는 인트로 — 한 세션에 한 번. 모션 축소 설정에서는 띄우지 않는다. */
+(function(){
+  var el=document.getElementById('intro');
+  if(!el) return;
+  var reduce=false;
+  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce) return;
+  var seen=false;
+  try{ seen=sessionStorage.getItem('ss-intro')==='1'; }catch(e){}
+  if(seen) return;
+  try{ sessionStorage.setItem('ss-intro','1'); }catch(e){}
+
+  var html=document.documentElement, prev=html.style.overflow;
+  el.classList.add('on'); html.style.overflow='hidden';
+  var done=false, timer=setTimeout(close,2900);
+  function close(){
+    if(done) return; done=true; clearTimeout(timer);
+    el.classList.add('off');
+    html.style.overflow=prev;
+    setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },700);
+    document.removeEventListener('keydown',onKey);
+  }
+  function onKey(e){ if(e.key==='Escape'||e.key===' '||e.key==='Enter') close(); }
+  el.addEventListener('click',close);
+  document.addEventListener('keydown',onKey);
+  /* 그림이 끝내 뜨지 않아도 화면이 잠기지 않게 */
+  setTimeout(close,6000);
 })();
 </script>
 </body>
