@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="no-js">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>세이프스텝 SafeStep | 근거기반 신체적 개입 전문가 양성</title>
@@ -85,6 +86,11 @@
   --brand-2:#1B5FBF;
   --brand-soft:#E3EDFC;
   --accent:#E8A317;
+  /* 모션 커브 — 등장/부드러운 등장/팝/상태전환 */
+  --e-in:cubic-bezier(.16,1,.3,1);
+  --e-soft:cubic-bezier(.22,1,.36,1);
+  --e-pop:cubic-bezier(.34,1.56,.64,1);
+  --e-state:cubic-bezier(.4,0,.2,1);
   --accent-soft:#FDF2D9;
   --bg:#f6f9fa;
   --surface:#ffffff;
@@ -118,7 +124,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .nav a.link{white-space:nowrap;text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;transition:.15s}
 .nav a.link:hover{color:var(--brand);border-color:var(--brand)}
 .nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 20px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.15s;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s var(--e-state),border-color .2s var(--e-state),color .2s var(--e-state),box-shadow .2s var(--e-state),transform .2s var(--e-pop)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+@media(hover:none){.btn:hover{transform:none}}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .btn-primary{background:var(--brand);color:#fff}
 .btn-primary:hover{background:var(--brand-2)}
 .btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
@@ -458,6 +468,137 @@ footer a:hover{color:#fff}
 .cred li b{flex:none;width:52px;font-size:11px;font-weight:800;letter-spacing:.06em;
   color:var(--brand-2);padding-top:2px}
 
+/* ========== 위기 대응 아크 — 스크롤 구동 장면 ========== */
+.arc{padding:0;background:#061634}
+.arc-apron{height:clamp(84px,11svh,150px);background:linear-gradient(180deg,#04102A 0%,#0C1D3B 26%,#2E4873 56%,#8FA3C0 82%,var(--bg) 100%)}
+.arc-stage{height:520svh;position:relative}
+.arc-sticky{position:sticky;top:0;height:100svh;overflow:hidden;
+  background:
+    radial-gradient(900px 620px at 60% 46%, rgba(232,163,23,calc(var(--heat,0)*.26)) 0%, rgba(232,163,23,0) 62%),
+    radial-gradient(1100px 760px at 16% 80%, rgba(27,95,191,.32) 0%, rgba(27,95,191,0) 64%),
+    linear-gradient(180deg,#061634 0%,#071A3A 46%,#04102A 100%);
+  color:#fff}
+.arc-grid{position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:68px 68px;transform:translate3d(0,calc(var(--p,0)*-56px),0)}
+.arc-vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 92% at 50% 48%,transparent 44%,rgba(2,8,20,.74) 100%)}
+
+.arc-inner{position:relative;width:min(1200px,92vw);margin:0 auto;height:100%;
+  display:grid;grid-template-rows:auto 1fr auto;
+  padding:calc(16px + 72px) 0 22px}
+
+.arc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.arc-head .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2em;
+  color:#9FC2F4;background:rgba(159,194,244,.12);border:1px solid rgba(159,194,244,.26);
+  border-radius:999px;padding:6px 13px}
+.arc-head h2{margin:10px 0 0;font-size:clamp(19px,2.5vw,30px);line-height:1.26;
+  letter-spacing:-.045em;font-weight:800;word-break:keep-all;color:#fff;
+  --t:var(--title,0);
+  letter-spacing:calc(-.045em + (1 - var(--t))*.26em);
+  filter:blur(calc((1 - var(--t))*6px));
+  opacity:calc(.38 + var(--t)*.62);will-change:letter-spacing,filter}
+@media(prefers-reduced-motion:reduce){.arc-head h2{letter-spacing:-.045em;filter:none;opacity:1}}
+.no-js .arc-head h2{letter-spacing:-.045em;filter:none;opacity:1}
+.hud{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.hud .lab{display:block;font-size:10px;font-weight:800;letter-spacing:.17em;color:#8FB4E6}
+.hud .val{display:block;font-size:clamp(28px,4vw,46px);font-weight:800;line-height:1;
+  letter-spacing:-.04em;margin-top:4px;
+  color:color-mix(in srgb,#CFE2FA calc((1 - var(--heat,0))*100%),#F5C452)}
+
+/* 장면 무대 */
+.arc-frame{position:relative;align-self:center;width:100%}
+.scenes{display:block;width:100%;height:clamp(200px,46svh,430px);overflow:visible}
+.sc{opacity:0;transition:opacity .55s ease}
+.sc.on{opacity:1}
+.floor{stroke:rgba(255,255,255,.16);stroke-width:2;fill:none}
+.fig .hd{fill:#CFE2FA}
+.fig .bd{fill:#9FC2F4}
+.fig.tea .hd{fill:#EAF2FD}
+.fig.tea .bd{fill:#5E9BEE}
+.fig.ghost{opacity:.22}
+.fig.by{opacity:.5}
+.aura{fill:rgba(94,155,238,.14)}
+.aura.warm{fill:rgba(232,163,23,.18)}
+.ring{fill:none;stroke:rgba(232,163,23,.4);stroke-width:2}
+.chipB{fill:rgba(159,194,244,.55)}
+.chipO{fill:rgba(255,255,255,.14)}
+.desk rect{fill:rgba(159,194,244,.3)}
+.dash{fill:none;stroke:rgba(255,255,255,.34);stroke-width:2;stroke-dasharray:6 7}
+.sig{fill:none;stroke:#F5C452;stroke-width:3;stroke-linecap:round}
+.sigf{fill:#F5C452}
+.space{fill:none;stroke:rgba(159,194,244,.5);stroke-width:2;stroke-dasharray:8 9}
+.say{fill:none;stroke:#9FC2F4;stroke-width:3;stroke-linecap:round}
+.arw{fill:none;stroke:#9FC2F4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.contact{fill:none;stroke:#E8A317;stroke-width:3.4}
+.glyph{fill:none;stroke:#F5C452;stroke-width:2.6;stroke-linecap:round}
+.glyphf{fill:#F5C452}
+.gl-t{fill:#F0D49A;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.nope circle{fill:rgba(179,38,30,.16);stroke:rgba(255,138,128,.5);stroke-width:2}
+.nope .ic{fill:none;stroke:#FFB3AC;stroke-width:2.6;stroke-linecap:round}
+.nope .icf{fill:#FFB3AC}
+.nope .sl{stroke:#FF8A80;stroke-width:3.4;stroke-linecap:round}
+.nope text{fill:#FFC4BD;font-size:16px;font-weight:700;letter-spacing:-.03em;text-anchor:middle}
+.sheet{fill:rgba(207,226,250,.18);stroke:rgba(207,226,250,.55);stroke-width:2}
+.sheet-l{stroke:rgba(207,226,250,.6);stroke-width:2;stroke-linecap:round}
+.cont-dot{fill:#9FC2F4}
+
+/* 캡션 */
+.caps{position:relative;min-height:clamp(68px,9svh,88px);margin-top:8px}
+.cap{position:absolute;inset:0;display:flex;align-items:center;gap:16px;
+  opacity:0;transform:translate3d(0,12px,0);
+  transition:opacity .45s ease,transform .45s ease}
+.cap.on{opacity:1;transform:none}
+.cap .cn{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;
+  font-size:19px;font-weight:800;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);color:#DCE9FB}
+.cap.c4 .cn{background:#E8A317;border-color:#FFD98A;color:#3A2504}
+.cap.c5 .cn{border-style:dashed;color:#AFC7E6;font-size:15px}
+.cap b{display:block;font-size:clamp(19px,2.5vw,28px);letter-spacing:-.045em;line-height:1.2}
+.cap i{display:block;font-style:normal;margin-top:5px;font-size:clamp(13px,1.5vw,16px);
+  color:#A9C6EC;letter-spacing:-.02em}
+
+/* 하단 타임라인 */
+.arc-foot{position:relative}
+.tl-svg{display:block;width:100%;height:clamp(56px,8svh,86px);overflow:visible}
+.tl-base{stroke:rgba(255,255,255,.14);stroke-width:2;fill:none;stroke-dasharray:4 7}
+.tl-line{stroke:url(#arcGrad);stroke-width:3.6;fill:none;stroke-linecap:round}
+.tl-dot{fill:#fff;filter:drop-shadow(0 0 9px rgba(255,255,255,.8))}
+.tl-halo{fill:rgba(232,163,23,.26)}
+.tl-node{fill:#07162F;stroke:rgba(255,255,255,.34);stroke-width:2}
+.tl-node.on{fill:#E8A317;stroke:#FFE2A3}
+.arc-rail{margin-top:8px;height:3px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.arc-rail i{display:block;height:100%;width:calc(var(--p,0)*100%);
+  background:linear-gradient(90deg,#4F8FE8,#E8A317);border-radius:2px}
+
+@media(max-width:820px){
+  .arc-stage{height:440svh}
+  .arc-inner{padding:calc(12px + 62px) 0 18px}
+  .arc-head{flex-direction:column;gap:9px}
+  .hud{text-align:left;display:flex;align-items:baseline;gap:10px}
+  .hud .val{font-size:28px}
+  .scenes{height:clamp(190px,36svh,320px)}
+  .caps{min-height:86px}
+  .cap .cn{width:42px;height:42px;font-size:17px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .arc-stage{height:auto}
+  .arc-sticky{position:static;height:auto;display:block;padding:60px 0}
+  .arc-inner{padding:0;height:auto;display:block}
+  .hud,.arc-foot{display:none}
+  .arc-frame{display:none}
+  .caps{min-height:0;display:flex;flex-direction:column;gap:18px;margin-top:26px}
+  .cap{position:static;opacity:1;transform:none;transition:none}
+}
+.no-js .arc-stage{height:auto}
+.no-js .arc-sticky{position:static;height:auto;display:block;padding:60px 0}
+.no-js .arc-inner{padding:0;height:auto;display:block}
+.no-js .hud,.no-js .arc-foot,.no-js .arc-frame{display:none}
+.no-js .caps{min-height:0;display:flex;flex-direction:column;gap:18px;margin-top:26px}
+.no-js .cap{position:static;opacity:1;transform:none}
+
 /* 단계별 교육 과정 — 학습 경로 · 전문과정 · 금지선 */
 .lpath{margin:0 0 28px;border:1px solid var(--line);border-radius:18px;background:var(--surface);
   padding:20px 22px 18px;box-shadow:var(--shadow)}
@@ -509,9 +650,21 @@ footer a:hover{color:#fff}
 .rung.more i:nth-child(3){opacity:.16}
 @media(max-width:520px){.rung.more{flex-direction:column;gap:9px}}
 
+/* ============================================================
+   조용한 등장 — 화면에 들어오는 순간 한 번만. 되돌아올 때 다시 움직이지 않는다.
+   스크립트가 돌기 전에는 아무것도 숨기지 않는다(.js 가 붙은 뒤에만 숨김).
+   ============================================================ */
+.js .rv{opacity:0;transform:translate3d(0,22px,0);
+  transition:opacity .8s var(--e-in),transform .8s var(--e-in);
+  transition-delay:calc(var(--i,0)*70ms);will-change:opacity,transform}
+.js .rv.is-in{opacity:1;transform:none;will-change:auto}
+@media(prefers-reduced-motion:reduce){
+  .js .rv,.js .rv.is-in{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.remove("no-js");</script>
 
 <div class="notice">
   <b>개관 준비 중</b> · 교육청 단위 위탁연수 및 학교·기관 방문교육 사전 문의를 받고 있습니다
@@ -742,21 +895,174 @@ LEE-HIDDEN-END -->
         <p>모든 개입은 기록되고 검토되어야 합니다. 사건 보고서와 행동 데이터를 축적해 기관 단위 개입률 감소를 목표 지표로 관리합니다.</p>
       </article>
     </div>
-    <div class="hero-card" style="max-width:720px;margin:38px auto 0">
-      <h4 style="margin:0 0 4px">위기 대응 위계</h4>
-      <p class="sub" style="margin:0 0 16px;font-size:13.5px;color:var(--muted)">신체적 개입은 1~3단계가 모두 실패했을 때만 검토합니다.</p>
-      <div class="ladder">
-        <div class="rung r1"><span class="n">1</span><div><strong>예방 · 환경 조정</strong><span>선행사건 중재, 일과 구조화, 감각 조절 지원</span></div></div>
-        <div class="rung r2"><span class="n">2</span><div><strong>조기 신호 인식</strong><span>각성 수준 관찰, 개별 위기관리계획 발동</span></div></div>
-        <div class="rung r3"><span class="n">3</span><div><strong>비신체적 진정</strong><span>언어·비언어 진정 대화, 공간 확보, 인원 재배치</span></div></div>
-        <div class="rung r4"><span class="n">4</span><div><strong>최후의 신체적 개입</strong><span>급박한 위해 상황에 한해 최단시간·최소강도로</span></div></div>
-        <div class="rung more"><span class="cont">개입 이후 사후 처리 과정이 이어집니다</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-      </div>
-    </div>
 
   </div>
 </section>
 
+
+<!-- ===================== 위기 대응 아크 (스크롤 구동) ===================== -->
+<section id="arc" class="arc" aria-label="스크롤에 따라 전개되는 위기 대응 위계">
+  <div class="arc-stage" id="arcStage">
+    <div class="arc-sticky" id="arcSticky">
+      <div class="arc-grid" aria-hidden="true"></div>
+      <div class="arc-vig" aria-hidden="true"></div>
+
+      <div class="arc-inner">
+        <div class="arc-head">
+          <div>
+            <span class="tag">위기 대응 위계</span>
+            <h2>스크롤에 따라<br>위기가 오르고, 가라앉습니다</h2>
+          </div>
+          <div class="hud">
+            <span class="lab">각성 수준</span>
+            <span class="val" id="arcVal" aria-live="off">0%</span>
+          </div>
+        </div>
+
+        <div class="arc-frame">
+          <svg class="scenes" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" role="img">
+
+          <!-- 1 예방 · 환경 조정 -->
+          <g class="sc s1 on"><title>예방과 환경 조정</title>
+            <g transform="translate(62,44)">
+              <rect class="chipB" x="0" y="0" width="60" height="17" rx="8"/>
+              <rect class="chipB" x="70" y="0" width="60" height="17" rx="8"/>
+              <rect class="chipB" x="140" y="0" width="60" height="17" rx="8"/>
+              <rect class="chipO" x="210" y="0" width="60" height="17" rx="8"/>
+              <rect class="chipO" x="280" y="0" width="60" height="17" rx="8"/>
+            </g>
+            <g class="desk">
+              <rect x="72" y="292" width="132" height="14" rx="7"/><rect x="80" y="306" width="11" height="60" rx="5"/><rect x="185" y="306" width="11" height="60" rx="5"/>
+              <rect x="238" y="292" width="132" height="14" rx="7"/><rect x="246" y="306" width="11" height="60" rx="5"/><rect x="351" y="306" width="11" height="60" rx="5"/>
+              <rect x="404" y="292" width="132" height="14" rx="7"/><rect x="412" y="306" width="11" height="60" rx="5"/><rect x="517" y="306" width="11" height="60" rx="5"/>
+            </g>
+            <circle class="aura" cx="716" cy="300" r="96"/>
+            <g class="fig stu" transform="translate(716,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <path class="floor" d="M40 372 H860"/>
+          </g>
+
+          <!-- 2 조기 신호 인식 -->
+          <g class="sc s2"><title>조기 신호 인식</title>
+            <circle class="aura warm" cx="688" cy="300" r="84"/>
+            <circle class="ring" cx="688" cy="300" r="110" opacity=".5"/>
+            <circle class="ring" cx="688" cy="300" r="138" opacity=".24"/>
+            <g class="fig tea" transform="translate(248,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <g class="fig stu" transform="translate(688,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <path class="dash" d="M286 302 H590"/>
+            <path class="sig" d="M408 74 q17 -32 34 0 t34 0 t34 0"/>
+            <g transform="translate(596,62)"><path class="sig" d="M0 12 q24 -24 48 0 q-24 24 -48 0"/><circle class="sigf" cx="24" cy="12" r="5.5"/></g>
+            <g transform="translate(744,58)"><path class="sig" d="M2 18 a22 22 0 1 1 8 17"/><path class="sigf" d="M14 26 l-16 13 l20 7z"/></g>
+            <path class="floor" d="M40 372 H860"/>
+          </g>
+
+          <!-- 3 비신체적 진정 -->
+          <g class="sc s3"><title>비신체적 진정</title>
+            <circle class="space" cx="648" cy="296" r="128"/>
+            <g class="fig stu" transform="translate(648,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <g class="fig tea ghost" transform="translate(472,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <g class="fig tea" transform="translate(318,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <path class="arw" d="M462 228 H352 m17 -12 l-17 12 l17 12"/>
+            <path class="say" d="M356 266 q46 -30 92 0"/>
+            <path class="say" d="M356 238 q62 -42 124 0" opacity=".5"/>
+            <g class="fig by" transform="translate(840,372) scale(.76)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <path class="arw" d="M762 318 H832 m-15 -12 l15 12 l-15 12" opacity=".55"/>
+            <path class="dash" d="M332 404 H626 M332 396 v16 M626 396 v16"/>
+            <path class="floor" d="M40 372 H860"/>
+          </g>
+
+          <!-- 4 최후의 신체적 개입 -->
+          <g class="sc s4"><title>최후의 신체적 개입과 금지선</title>
+            <g class="nope" transform="translate(66,128)">
+              <g>
+                <circle cx="42" cy="42" r="42"/>
+                <circle class="ic" cx="42" cy="24" r="8"/>
+                <path class="ic" d="M30 38 h24 v26 h-24z"/>
+                <path class="icf" d="M20 46 h44 v7 h-44z"/>
+                <path class="sl" d="M14 70 L70 14"/>
+                <text x="42" y="110">압박</text>
+              </g>
+              <g transform="translate(124,0)">
+                <path class="ic" d="M12 58 h60"/>
+                <path class="ic" d="M22 50 h40 v8 h-40z"/>
+                <circle class="ic" cx="16" cy="46" r="8"/>
+                <path class="icf" d="M46 20 v16 m-7 -6 l7 8 l7 -8"/>
+                <circle cx="42" cy="42" r="42"/>
+                <path class="sl" d="M14 70 L70 14"/>
+                <text x="42" y="110">엎드림</text>
+              </g>
+              <g transform="translate(248,0)">
+                <circle cx="42" cy="42" r="42"/>
+                <path class="ic" d="M10 62 h64"/>
+                <path class="ic" d="M20 52 h44 v9 h-44z"/>
+                <path class="icf" d="M30 18 v14 m-6 -5 l6 7 l6 -7 M54 18 v14 m-6 -5 l6 7 l6 -7"/>
+                <path class="sl" d="M14 70 L70 14"/>
+                <text x="42" y="110">바닥 고정</text>
+              </g>
+            </g>
+            <g class="fig tea" transform="translate(604,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <g class="fig stu" transform="translate(706,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <circle class="contact" cx="655" cy="300" r="19"/>
+            <g transform="translate(548,88)">
+              <circle class="glyph" cx="18" cy="18" r="16"/><path class="glyph" d="M18 9 v10 l7 5"/>
+              <text class="gl-t" x="44" y="24">최단시간</text>
+            </g>
+            <g transform="translate(548,146)">
+              <path class="glyph" d="M2 26 a18 18 0 0 1 34 0"/><path class="glyph" d="M19 26 l12 -13"/>
+              <text class="gl-t" x="44" y="30">최소강도</text>
+            </g>
+            <path class="floor" d="M40 372 H860"/>
+          </g>
+
+          <!-- 5 개입 이후 -->
+          <g class="sc s5"><title>개입 이후의 기록과 재설계</title>
+            <g transform="translate(130,66)">
+              <rect class="sheet" x="0" y="28" width="92" height="118" rx="10"/>
+              <path class="sheet-l" d="M17 58 h58 M17 82 h58 M17 106 h34"/>
+              <rect class="sheet" x="112" y="4" width="92" height="118" rx="10"/>
+              <path class="sheet-l" d="M129 34 h58 M129 58 h58 M129 82 h34"/>
+              <rect class="sheet" x="224" y="28" width="92" height="118" rx="10"/>
+              <path class="sheet-l" d="M241 58 h58 M241 82 h58 M241 106 h34"/>
+            </g>
+            <circle class="aura" cx="648" cy="306" r="126"/>
+            <g class="fig tea" transform="translate(586,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <g class="fig stu" transform="translate(710,372)"><circle class="hd" cx="0" cy="-80" r="20"/><path class="bd" d="M-26 -51 q26 -12 52 0 l8 71 q-34 12 -68 0z"/></g>
+            <circle class="cont-dot" cx="806" cy="350" r="7" opacity=".5"/>
+            <circle class="cont-dot" cx="834" cy="350" r="7" opacity=".3"/>
+            <circle class="cont-dot" cx="862" cy="350" r="7" opacity=".15"/>
+            <path class="floor" d="M40 372 H860"/>
+          </g>
+          </svg>
+
+          <div class="caps" id="arcCaps" aria-live="polite">
+            <div class="cap c1 on"><span class="cn">1</span><div><b>예방 · 환경 조정</b><i>일어나기 전에 줄입니다</i></div></div>
+            <div class="cap c2"><span class="cn">2</span><div><b>조기 신호 인식</b><i>오르기 시작할 때 알아챕니다</i></div></div>
+            <div class="cap c3"><span class="cn">3</span><div><b>비신체적 진정</b><i>물러서고, 공간을 엽니다</i></div></div>
+            <div class="cap c4"><span class="cn">4</span><div><b>최후의 신체적 개입</b><i>최단시간 · 최소강도, 금지선 바깥은 가르치지 않습니다</i></div></div>
+            <div class="cap c5"><span class="cn">···</span><div><b>개입 이후</b><i>기록하고, 다시 설계합니다</i></div></div>
+          </div>
+        </div>
+
+        <div class="arc-foot">
+          <svg class="tl-svg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5E9BEE"/><stop offset="52%" stop-color="#9FC2F4"/>
+                <stop offset="74%" stop-color="#E8A317"/><stop offset="100%" stop-color="#4F8FE8"/>
+              </linearGradient>
+            </defs>
+            <path class="tl-base" id="arcBase" d="M30 96 C150 94 210 88 290 78 C370 68 410 50 470 30 C530 12 570 8 630 12 C690 16 720 46 760 66 C800 86 860 94 970 96"/>
+            <path class="tl-line" id="arcLine" d="M30 96 C150 94 210 88 290 78 C370 68 410 50 470 30 C530 12 570 8 630 12 C690 16 720 46 760 66 C800 86 860 94 970 96"/>
+            <g id="arcTicks"></g>
+            <circle class="tl-halo" id="arcHalo" cx="30" cy="96" r="0"/>
+            <circle class="tl-dot" id="arcDot" cx="30" cy="96" r="6"/>
+          </svg>
+          <div class="arc-rail" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="arc-apron" aria-hidden="true"></div>
+</section>
 
 <!-- ===================== 서비스 영역 ===================== -->
 <section id="services">
@@ -1671,6 +1977,128 @@ setTimeout(function(){
     el.style.opacity=1;el.style.transform='none';
   });
 },2000);
+</script>
+
+<script>
+(function(){
+  var stage=document.getElementById('arcStage'), sticky=document.getElementById('arcSticky');
+  if(!stage||!sticky) return;
+  var line=document.getElementById('arcLine'), base=document.getElementById('arcBase'),
+      dot=document.getElementById('arcDot'), halo=document.getElementById('arcHalo'),
+      val=document.getElementById('arcVal'), ticks=document.getElementById('arcTicks'),
+      scenes=[].slice.call(document.querySelectorAll('#arc .sc')),
+      caps=[].slice.call(document.querySelectorAll('#arcCaps .cap'));
+
+  var STOPS=[0.06,0.30,0.52,0.72,0.93], yTop=8, yBot=96;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var L=0;
+  function measure(){ L=line.getTotalLength(); line.style.strokeDasharray=L; }
+  measure();
+
+  STOPS.forEach(function(f){
+    var pt=base.getPointAtLength(L*f);
+    var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('class','tl-node'); c.setAttribute('r','6');
+    c.setAttribute('cx',pt.x); c.setAttribute('cy',pt.y);
+    ticks.appendChild(c);
+  });
+  var nodes=[].slice.call(ticks.querySelectorAll('.tl-node'));
+
+  var cur=-1, raf=0;
+  function draw(){
+    raf=0;
+    var r=stage.getBoundingClientRect(), span=r.height-window.innerHeight;
+    var p = span>0 ? Math.min(1,Math.max(0,-r.top/span)) : 0;
+    sticky.style.setProperty('--p',p.toFixed(4));
+    var tw=Math.max(0,Math.min(1,p/0.10));
+    sticky.style.setProperty('--title',(1-Math.pow(1-tw,3)).toFixed(4));
+
+    var len=L*p, pt=base.getPointAtLength(len);
+    line.style.strokeDashoffset=(L-len);
+    dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y);
+    halo.setAttribute('cx',pt.x); halo.setAttribute('cy',pt.y);
+
+    var lv=Math.max(0,Math.min(1,(yBot-pt.y)/(yBot-yTop)));
+    halo.setAttribute('r',(8+lv*20).toFixed(1));
+    sticky.style.setProperty('--heat',lv.toFixed(3));
+    val.textContent=Math.round(lv*100)+'%';
+
+    var i=0; for(var k=0;k<STOPS.length;k++){ if(p>=STOPS[k]-0.06) i=k; }
+    if(i!==cur){
+      cur=i;
+      scenes.forEach(function(el,j){ el.classList.toggle('on',j===i); });
+      caps.forEach(function(el,j){ el.classList.toggle('on',j===i); });
+      nodes.forEach(function(n,j){ n.classList.toggle('on',j<=i); });
+    }
+  }
+  function onScroll(){ if(!raf) raf=requestAnimationFrame(draw); }
+  function enable(){
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',function(){ measure(); onScroll(); },{passive:true});
+    draw();
+  }
+  function disable(){
+    window.removeEventListener('scroll',onScroll);
+    caps.forEach(function(el){ el.classList.add('on'); });
+  }
+  reduce.matches ? disable() : enable();
+  if(reduce.addEventListener) reduce.addEventListener('change',function(e){ e.matches?disable():enable(); });
+})();
+</script>
+<script>
+/* 조용한 등장 — 대상 지정과 관찰. 무대(#arc)와 첫 화면은 건드리지 않는다. */
+(function(){
+  var d=document, root=d.documentElement;
+  if(!root.classList.contains('js')) root.classList.add('js');
+
+  var SEL = [
+    'section:not(#arc) .sec-head',
+    '.grid.g2>*','.grid.g3>*','.grid.g4>*',
+    '.course','.svcitem','.cpart','.person','.faqitem','.srcitem','.tlitem'
+  ].join(',');
+
+  var skip = d.querySelector('.hero');
+  var items = [].slice.call(d.querySelectorAll(SEL)).filter(function(el){
+    if(skip && skip.contains(el)) return false;
+    if(el.closest && el.closest('#arc')) return false;
+    return true;
+  });
+  if(!items.length) return;
+
+  /* 형제끼리 차례로 — 한 묶음 안에서만 늦춘다 */
+  var seen={}, n=0;
+  items.forEach(function(el){
+    var par=el.parentNode, key=par.__rvk||(par.__rvk='k'+(++n));
+    seen[key]=(seen[key]||0); 
+    if(seen[key]) el.style.setProperty('--i',Math.min(seen[key],5));
+    seen[key]++;
+    el.classList.add('rv');
+  });
+
+  function showAll(){ items.forEach(function(el){el.classList.add('is-in');}); }
+
+  if(!('IntersectionObserver' in window)){ showAll(); return; }
+
+  var alive=false;
+  var io=new IntersectionObserver(function(es){
+    alive=true;
+    for(var i=0;i<es.length;i++){
+      if(!es[i].isIntersecting) continue;
+      es[i].target.classList.add('is-in');
+      io.unobserve(es[i].target);
+    }
+  },{rootMargin:'0px 0px -8% 0px'});
+
+  items.forEach(function(el){
+    /* 이미 첫 화면에 보이는 것은 숨기지 않는다 */
+    var r=el.getBoundingClientRect();
+    if(r.top < window.innerHeight*0.92) el.classList.add('is-in');
+    else io.observe(el);
+  });
+
+  /* 관찰이 한 번도 작동하지 않으면 그때만 전부 보인다 */
+  setTimeout(function(){ if(!alive) showAll(); },2500);
+})();
 </script>
 </body>
 </html>
