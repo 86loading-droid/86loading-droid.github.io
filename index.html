@@ -766,7 +766,7 @@ details .ans{border-top:1px solid var(--line);padding-top:16px;margin:0 22px 20p
 .js .intro.on{display:flex;position:fixed;inset:0;z-index:9999;
   align-items:center;justify-content:center;padding:24px;
   background:radial-gradient(900px 620px at 50% 38%, #FFFCF6 0%, var(--i-paper) 52%, var(--i-paper2) 100%)}
-.js .intro.off{opacity:0;transition:opacity .62s var(--e-in);pointer-events:none}
+.js .intro.off{opacity:0;transition:opacity .9s var(--e-in);pointer-events:none}
 
 .intro-art{display:block;width:100%;height:auto;
   animation:introArt 1s var(--e-in) both}
@@ -914,6 +914,44 @@ section.lead-img > .wrap{padding-top:clamp(44px,5.4vw,80px)}
 @keyframes introArt{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 .intro-skip{border-color:rgba(255,255,255,.4);color:#E6EDF7;z-index:2}
 .intro-skip:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* ============================================================
+   첫 화면 — 인트로가 걷히면 같은 그림이 그대로 이어진다
+   ============================================================ */
+.ohero{position:relative;overflow:hidden;display:flex;align-items:flex-end;
+  height:calc(100svh - var(--topbars,104px));min-height:460px;margin-top:-1px}
+.ohero-ph{position:absolute;left:0;right:0;top:-10%;bottom:-10%;
+  background:url(img/01_intro.webp) center 42%/cover no-repeat;
+  will-change:transform;transform:translate3d(0,0,0)}
+.ohero-ph::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(23,40,60,.12) 0%,rgba(23,40,60,.10) 32%,rgba(23,40,60,.58) 68%,rgba(23,40,60,.88) 100%)}
+.ohero-tx{position:relative;z-index:1;width:100%;padding-bottom:clamp(44px,8vh,96px)}
+.ohero .eyebrow{background:rgba(255,255,255,.16);color:#FFD58A;backdrop-filter:blur(6px)}
+.ohero h1{font-size:clamp(28px,4.6vw,56px);line-height:1.16;letter-spacing:-.04em;
+  margin:14px 0 14px;font-weight:800;color:#fff;word-break:keep-all;
+  text-shadow:0 2px 26px rgba(0,0,0,.42)}
+.ohero h1 em{font-style:normal;color:#FFC75A}
+.ohero .lead{font-size:16.5px;color:#DCE7F5;margin:0;max-width:40em;word-break:keep-all;
+  text-shadow:0 1px 16px rgba(0,0,0,.45)}
+.ohero .hero-cta{margin-top:24px}
+.ohero .btn-ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);color:#fff}
+.ohero .btn-ghost:hover{background:rgba(255,255,255,.26)}
+.odown{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:11px;font-weight:800;letter-spacing:.18em;color:rgba(255,255,255,.72)}
+.odown i{display:block;width:1px;height:26px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.8));
+  animation:odrop 1.9s var(--e-soft) infinite}
+@keyframes odrop{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}
+  61%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(prefers-reduced-motion:reduce){.odown i{animation:none}.ohero-ph{top:0;bottom:0;transform:none !important}}
+.no-js .ohero-ph{top:0;bottom:0}
+section.gapsec{padding-top:0}
+section.gapsec > .wrap{padding-top:clamp(48px,6vw,86px)}
+@media(max-width:680px){
+  .ohero{height:calc(92svh - var(--topbars,104px));min-height:420px}
+  .ohero h1{font-size:clamp(25px,7.4vw,36px)}
+  .ohero .lead{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -968,15 +1006,23 @@ section.lead-img > .wrap{padding-top:clamp(44px,5.4vw,80px)}
 </div>
 
 <section class="gapsec band-cream" id="opening" aria-labelledby="opening-title">
-  <div class="wrap">
-    <div class="gap-top">
+  <div class="ohero">
+    <div class="ohero-ph" aria-hidden="true"></div>
+    <div class="ohero-tx wrap">
       <span class="eyebrow">긍정적 행동지원(PBS) 이후의 공백기</span>
       <h1 id="opening-title">예방이 끝나는 자리에서<br><em>우리 연수가 시작합니다</em></h1>
       <p class="lead">
         긍정적 행동지원은 위기가 일어나기 전까지를 설계합니다. 정작 일어난 그 순간과 그 뒤를
         다루는 교육은 현장에 거의 없습니다. 세이프스텝은 비어 있던 그 구간을 맡습니다.
       </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#programs">단계별 교육 과정 보기</a>
+        <a class="btn btn-ghost btn-lg" href="#about">기관 소개</a>
+      </div>
     </div>
+    <div class="odown" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  </div>
+  <div class="wrap">
 
     <div class="gapwrap">
       <svg class="gapsvg gap-wide rvsvg" viewBox="0 0 1016 320" preserveAspectRatio="xMidYMid meet"
@@ -1096,10 +1142,6 @@ section.lead-img > .wrap{padding-top:clamp(44px,5.4vw,80px)}
       <li><i class="k3"></i>세이프스텝이 채우는 구간</li>
     </ul>
 
-    <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="#programs">단계별 교육 과정 보기</a>
-      <a class="btn btn-ghost btn-lg" href="#about">기관 소개</a>
-    </div>
   </div>
 </section>
 
@@ -3072,18 +3114,12 @@ setTimeout(function(){
   var io=new IntersectionObserver(function(es){
     alive=true;
     for(var i=0;i<es.length;i++){
-      if(!es[i].isIntersecting) continue;
-      es[i].target.classList.add('is-in');
-      io.unobserve(es[i].target);
+      /* 올라가면 다시 접힌다 — 되돌아갈 때도 같은 등장을 본다 */
+      es[i].target.classList.toggle('is-in', es[i].isIntersecting);
     }
   },{rootMargin:'0px 0px -8% 0px'});
 
-  items.forEach(function(el){
-    /* 이미 첫 화면에 보이는 것은 숨기지 않는다 */
-    var r=el.getBoundingClientRect();
-    if(r.top < window.innerHeight*0.92) el.classList.add('is-in');
-    else io.observe(el);
-  });
+  items.forEach(function(el){ io.observe(el); });
 
   /* 관찰이 한 번도 작동하지 않으면 그때만 전부 보인다 */
   setTimeout(function(){ if(!alive) showAll(); },2500);
@@ -3096,9 +3132,7 @@ setTimeout(function(){
     } else {
       var fo=new IntersectionObserver(function(es){
         for(var i=0;i<es.length;i++){
-          if(!es[i].isIntersecting) continue;
-          es[i].target.classList.add('is-in');
-          fo.unobserve(es[i].target);
+          es[i].target.classList.toggle('is-in', es[i].isIntersecting);
         }
       },{rootMargin:'0px 0px -12% 0px'});
       figs.forEach(function(f){fo.observe(f);});
@@ -3137,18 +3171,32 @@ setTimeout(function(){
 })();
 </script>
 <script>
+/* 머리글이 차지하는 높이만큼 첫 화면에서 덜어 낸다 */
+(function(){
+  function setTop(){
+    var h=0, bar=document.querySelector('.topbar, .notice, .announce'), hd=document.querySelector('header');
+    if(hd) h=hd.getBoundingClientRect().bottom + (window.scrollY ? 0 : 0);
+    if(window.scrollY>0) h=hd?hd.getBoundingClientRect().height:0;
+    document.documentElement.style.setProperty('--topbars', Math.max(0,Math.round(h))+'px');
+  }
+  setTop();
+  addEventListener('resize',setTop,{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setTop);
+})();
+</script>
+<script>
 /* 그림 띠 — 스크롤에 따라 안쪽 그림이 흘러 장면이 이어진다 */
 (function(){
   var reduce=false;
   try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   if(reduce) return;
 
-  var all=[].slice.call(document.querySelectorAll('.bleed'));
+  var all=[].slice.call(document.querySelectorAll('.bleed, .ohero'));
   if(!all.length) return;
   var live=[], raf=0;
 
   function measure(el){
-    var ph=el.querySelector('.bleed-ph');
+    var ph=el.querySelector('.bleed-ph, .ohero-ph');
     if(!ph) return null;
     return {el:el, ph:ph, span:0, top:0, h:0};
   }
