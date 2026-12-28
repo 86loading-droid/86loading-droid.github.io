@@ -1037,7 +1037,7 @@ input[type=checkbox],input[type=radio]{width:24px;height:24px}
    ============================================================ */
 .scrub .rv{opacity:var(--rv,0);
   transform:translate3d(0,calc((1 - var(--rv,0)) * 26px),0);
-  transition:none !important;transition-delay:0s !important;will-change:opacity,transform}
+  transition:none !important;transition-delay:0s !important;will-change:auto}
 .scrub .rv.is-in{opacity:var(--rv,0);transform:translate3d(0,calc((1 - var(--rv,0)) * 26px),0)}
 
 /* 도해 — 묶음마다 제 진행값을 읽는다.
@@ -3187,25 +3187,8 @@ function submitMember(e){
   return false;
 }
 
-// 스크롤 진입 애니메이션
-var io=new IntersectionObserver(function(entries){
-  entries.forEach(function(en){
-    if(en.isIntersecting){en.target.style.opacity=1;en.target.style.transform='none';io.unobserve(en.target);}
-  });
-},{threshold:.08});
-document.querySelectorAll('.card,.pri,.course,.tool,.res,.post,.person,.tl').forEach(function(el,i){
-  // 화면에 이미 보이는 요소는 숨기지 않습니다 (첫 화면은 항상 완성된 상태로 표시)
-  if(el.getBoundingClientRect().top < window.innerHeight - 40) return;
-  el.style.opacity=0;el.style.transform='translateY(14px)';
-  el.style.transition='opacity .5s ease '+(i%4*.06)+'s, transform .5s ease '+(i%4*.06)+'s';
-  io.observe(el);
-});
-// 안전장치: 관찰이 동작하지 않아도 2초 뒤 모두 표시
-setTimeout(function(){
-  document.querySelectorAll('.card,.pri,.course,.tool,.res,.post,.person,.tl').forEach(function(el){
-    el.style.opacity=1;el.style.transform='none';
-  });
-},2000);
+// 옛 등장 스크립트는 걷어냈다. 인라인 opacity 를 박아 넣어 새 등장 체계를 덮어썼다.
+// 이제 카드·강좌·인물·도구도 아래의 통합 등장 모듈이 맡는다. (2026-12-28)
 </script>
 
 <script>
@@ -3281,18 +3264,92 @@ setTimeout(function(){
   var d=document, root=d.documentElement;
   if(!root.classList.contains('js')) root.classList.add('js');
 
-  var SEL = [
-    'section:not(#arc) .sec-head',
-    '.grid.g2>*','.grid.g3>*','.grid.g4>*',
+  /* ============================================================
+     등장 대상 모으기 — 모든 구역을 빠짐없이
+     ============================================================ */
+  var EXPLICIT = [
+    'section .sec-head',
+    '.grid>*','.vigrid>*','.svcmap>*','.dom-body>*',
     '.course','.svcitem','.cpart','.person','.faqitem','.srcitem','.tlitem'
   ].join(',');
 
-  var skip = d.querySelector('.hero');
-  var items = [].slice.call(d.querySelectorAll(SEL)).filter(function(el){
-    if(skip && skip.contains(el)) return false;
-    if(el.closest && el.closest('#arc')) return false;
-    return true;
+  var SKIPTAG = /^(SCRIPT|STYLE|BR|HR|IMG|PICTURE|SOURCE|SVG|CANVAS)$/;
+  var LEAF    = /^(P|H1|H2|H3|H4|H5|H6|UL|OL|TABLE|DETAILS|BUTTON|A|BLOCKQUOTE|FIGURE|DL)$/;
+
+  function isFig(el){
+    return el.classList.contains('fig') || el.classList.contains('rvsvg')
+        || el.classList.contains('arc-stage') || el.classList.contains('gapsvg')
+        || !!(el.querySelector && el.querySelector('.rvsvg'));
+  }
+  function isBleed(el){
+    return el.classList.contains('bleed') || el.classList.contains('ohero-ph')
+        || el.classList.contains('bleed-ph');
+  }
+  var siteHead = d.querySelector('body > header');
+
+  var items = [], mark = '__rvPicked';
+  function take(el){
+    if(!el || el[mark]) return;
+    if(SKIPTAG.test(el.tagName)) return;
+    if(isFig(el) || isBleed(el)) return;
+    if(el.closest && el.closest('.intro')) return;
+    if(siteHead && siteHead.contains(el)) return;
+    if(el.closest && el.closest('.flow')) return;   /* 흐르는 띠는 이미 움직인다 */
+    var r = el.getBoundingClientRect();
+    if(r.height < 18) return;
+    el[mark] = 1; items.push(el);
+  }
+
+  /* 1) 이름이 정해진 블록 먼저 */
+  [].slice.call(d.querySelectorAll(EXPLICIT)).forEach(take);
+
+  /* 2) 남은 구역을 훑어 빠진 블록을 채운다 */
+  function sweep(box, depth){
+    var added = 0, kids = [].slice.call(box.children);
+    for(var i=0;i<kids.length;i++){
+      var c = kids[i], before = items.length;
+      if(SKIPTAG.test(c.tagName) || isFig(c) || isBleed(c)) continue;
+      if(c[mark]) continue;
+      var r = c.getBoundingClientRect();
+      if(r.height < 18) continue;
+      if(c.classList.contains('sec-head')){ take(c); added += items.length-before; continue; }
+      var inner = [].slice.call(c.children).filter(function(x){
+        return !SKIPTAG.test(x.tagName) && x.getBoundingClientRect().height > 18;
+      });
+      /* 여러 칸이 나란한 묶음이면 한 칸씩 따로 나오게 한 단계 들어간다 */
+      var already = inner.some(function(x){ return x[mark] || x.querySelector('.__none'); });
+      for(var q=0;q<inner.length && !already;q++) if(inner[q][mark]) already = true;
+      if(depth < 2 && inner.length >= 2 && r.height > 150 && !LEAF.test(c.tagName)){
+        var got = sweep(c, depth+1);
+        if(got === 0 && !already) take(c);
+      } else {
+        take(c);
+      }
+      added += items.length - before;
+    }
+    return added;
+  }
+  [].slice.call(d.querySelectorAll('section, footer')).forEach(function(sec){
+    if(sec.getBoundingClientRect().height < 40) return;
+    if(sec.classList.contains('flow')) return;
+    var box = sec.querySelector(':scope > .wrap') || sec;
+    sweep(box, 0);
+    /* wrap 밖에 바로 놓인 블록도 챙긴다 */
+    if(box !== sec) sweep(sec, 1);
   });
+
+  /* 겹친 것 정리 — 등장이 등장 안에 들어가면 투명도가 곱해져 탁해진다 */
+  (function(){
+    var inSet = function(el){ return items.indexOf(el) >= 0; };
+    var drop = [];
+    items.forEach(function(a){
+      var kids = items.filter(function(b){ return b !== a && a.contains(b); });
+      if(kids.length >= 2) drop.push(a);          /* 여러 칸을 담은 틀은 빼고 칸만 남긴다 */
+      else if(kids.length === 1) drop.push(kids[0]); /* 하나뿐이면 바깥 틀만 남긴다 */
+    });
+    items = items.filter(function(e){ return drop.indexOf(e) < 0; });
+  })();
+
   var figs = [].slice.call(d.querySelectorAll('.rvsvg'));
 
   function finish(){
@@ -3309,51 +3366,103 @@ setTimeout(function(){
 
   root.classList.add('scrub');
 
+  /* 칸 모드인지 자유 스크롤인지를 두 모듈이 함께 본다 */
+  var pagingInit = true;
+  try{ if(sessionStorage.getItem('ss-paging')==='0') pagingInit=false; }catch(e){}
+  window.__ss = window.__ss || { paging: pagingInit, gliding: false };
+
   /* 형제끼리 차례로 — 한 묶음 안에서 조금씩 늦게 시작한다 */
   var seen={}, n=0;
   items.forEach(function(el){
     var par=el.parentNode, key=par.__rvk||(par.__rvk='k'+(++n));
     var k=(seen[key]||0); seen[key]=k+1;
-    el.__lag = Math.min(k,4)*0.09;      /* 한 칸에 9% 씩 늦게 */
+    el.__lag = Math.min(k,5)*0.085;
     el.classList.add('rv');
   });
 
-  var live=[], raf=0, alive=false;
+  var live=[], raf=0, alive=false, running=false;
 
   function ease(t){ return t<=0?0 : t>=1?1 : 1-Math.pow(1-t,3); }
   function span(el, startAt, endAt){
-    /* startAt·endAt 은 창 높이에 대한 비율. 요소 윗변이 그 사이를 지나는 동안 0 → 1 */
     var vh=window.innerHeight, r=el.getBoundingClientRect();
     var a=vh*startAt, b=vh*endAt;
     return (a - r.top) / (a - b);
   }
 
+  /* 칸 모드에서 쓰는 시계 */
+  var DUR_RV = 680, DUR_FIG = 1050;
+
+  function setFig(el, f){
+    el.style.setProperty('--f', f.toFixed(3));
+    el.style.setProperty('--f1', ease((f-0.00)/0.46).toFixed(3));
+    el.style.setProperty('--f2', ease((f-0.12)/0.46).toFixed(3));
+    el.style.setProperty('--f3', ease((f-0.24)/0.46).toFixed(3));
+    el.style.setProperty('--f4', ease((f-0.36)/0.46).toFixed(3));
+    el.style.setProperty('--fw', ease((f-0.10)/0.60).toFixed(3));
+    el.style.setProperty('--fl', ease((f-0.46)/0.46).toFixed(3));
+    if(f>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
+  }
+
   function draw(){
     raf=0;
+    var st = window.__ss, paging = !!(st && st.paging), gliding = !!(st && st.gliding);
+    var vh = window.innerHeight, now = performance.now(), more = false;
+
     for(var i=0;i<live.length;i++){
-      var it=live[i], el=it.el;
-      if(it.fig){
-        /* 도해 — 한 그림 안에서 네 묶음이 차례로, 그 뒤에 띠와 설명이 온다 */
-        var f=ease(span(el,0.92,0.34));
-        el.style.setProperty('--f', f.toFixed(3));
-        el.style.setProperty('--f1', ease((f-0.00)/0.46).toFixed(3));
-        el.style.setProperty('--f2', ease((f-0.12)/0.46).toFixed(3));
-        el.style.setProperty('--f3', ease((f-0.24)/0.46).toFixed(3));
-        el.style.setProperty('--f4', ease((f-0.36)/0.46).toFixed(3));
-        el.style.setProperty('--fw', ease((f-0.10)/0.60).toFixed(3));
-        el.style.setProperty('--fl', ease((f-0.46)/0.46).toFixed(3));
-        if(f>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
-      } else {
-        var v=ease(span(el, 0.95 - el.__lag, 0.46 - el.__lag));
-        el.style.setProperty('--rv', v.toFixed(3));
-        if(v>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
+      var it=live[i], el=it.el, r=el.getBoundingClientRect();
+
+      if(!paging){
+        /* 자유 스크롤 — 스크롤 위치에 그대로 묶인다 */
+        it.t0 = 0;
+        if(it.fig) setFig(el, ease(span(el,0.92,0.34)));
+        else {
+          var v=ease(span(el, 0.95 - el.__lag, 0.46 - el.__lag));
+          el.style.setProperty('--rv', v.toFixed(3));
+          if(v>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
+        }
+        continue;
+      }
+
+      /* 칸 모드 — 칸에 멈춘 뒤에 시작한다 */
+      var entered = r.top < vh*0.90 && r.bottom > vh*0.02;
+      var below   = r.top >= vh*0.96;
+
+      if(below){ it.t0 = 0; }
+      else if(entered && !it.t0 && !gliding){
+        it.t0 = now + (it.fig ? 90 : (el.__lag||0) * 820);
+      }
+
+      var dur = it.fig ? DUR_FIG : DUR_RV;
+      var val = it.t0 ? ease((now - it.t0)/dur) : (r.bottom <= 0 ? 1 : 0);
+      if(it.t0 && now - it.t0 < dur) more = true;
+
+      /* 움직이는 동안만 레이어로 올린다 */
+      var busy = !!it.t0 && val < 1;
+      if(busy !== it.busy){ it.busy = busy; el.style.willChange = busy ? 'opacity, transform' : 'auto'; }
+
+      if(it.fig) setFig(el, val);
+      else {
+        el.style.setProperty('--rv', val.toFixed(3));
+        if(val>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
       }
     }
+    if(more){ raf = requestAnimationFrame(draw); }
   }
   function tick(){ if(!raf) raf=requestAnimationFrame(draw); }
 
-  var all = items.map(function(e){return {el:e,fig:false};})
-          .concat(figs.map(function(e){return {el:e,fig:true};}));
+  /* 칸에 멈춘 순간 바깥에서 부른다 */
+  window.__ssSettle = function(){
+    var st=window.__ss; if(st) st.gliding=false;
+    tick();
+  };
+  window.__ssTick = tick;
+  window.__ssReset = function(){
+    for(var i=0;i<all.length;i++) all[i].t0=0;
+    tick();
+  };
+
+  var all = items.map(function(e){return {el:e,fig:false,t0:0};})
+          .concat(figs.map(function(e){return {el:e,fig:true,t0:0};}));
   if(!all.length) return;
 
   var io=new IntersectionObserver(function(es){
@@ -3367,14 +3476,13 @@ setTimeout(function(){
       else if(at>=0){ live.splice(at,1); }
     }
     tick();
-  },{rootMargin:'220px 0px 220px 0px'});
+  },{rootMargin:'260px 0px 260px 0px'});
   all.forEach(function(x){ io.observe(x.el); });
 
   addEventListener('scroll',tick,{passive:true});
   addEventListener('resize',tick,{passive:true});
   tick();
 
-  /* 관찰이 한 번도 작동하지 않으면 그때만 전부 보인다 */
   setTimeout(function(){ if(!alive) finish(); },2500);
 })();
 </script>
@@ -3541,22 +3649,53 @@ setTimeout(function(){
 
   var stops=[], locked=false, animId=0;
 
+  /* 멈춤점은 실제 내용 블록에서 뽑는다. 기계적으로 높이를 나누면 아무것도 없는
+     자리에 멈춰 부자연스럽다. 구역의 머리를 가장 먼저 고르고, 없으면 그 안의 블록을
+     고르고, 그래도 없으면 그때만 고르게 나눈다. */
   function build(){
-    var vh=window.innerHeight, list=[0];
-    [].slice.call(d.querySelectorAll('header ~ section, section')).forEach(function(sec){
-      var r=sec.getBoundingClientRect(), top=r.top+window.scrollY, h=r.height;
-      if(h<40) return;
-      list.push(top);
-      if(h > vh*1.02){
-        var n=Math.ceil(h/(vh*0.85));
-        for(var k=1;k<n;k++){ list.push(top + h*k/n); }
-      }
+    var vh=window.innerHeight, max=Math.max(0,d.body.scrollHeight-vh);
+    var pad=parseFloat(getComputedStyle(root).getPropertyValue('--topbars'))||104;
+    var cand=[];
+    function push(y,strong){
+      y=Math.max(0,Math.min(max,Math.round(y)));
+      cand.push({y:y,s:strong});
+    }
+    push(0,1);
+    [].slice.call(d.querySelectorAll('section')).forEach(function(sec){
+      var r=sec.getBoundingClientRect();
+      if(r.height<40) return;
+      push(r.top+window.scrollY-pad, 1);
     });
-    var max=d.body.scrollHeight-window.innerHeight;
-    list.push(max);
-    list=list.map(function(v){return Math.max(0,Math.min(max,Math.round(v)));});
-    list.sort(function(a,b){return a-b;});
-    stops=list.filter(function(v,i){ return i===0 || v-list[i-1] > 90; });
+    [].slice.call(d.querySelectorAll('.rv,.fig,.rvsvg')).forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.height<56) return;
+      push(r.top+window.scrollY-pad-26, 0);
+    });
+    push(max,1);
+    cand.sort(function(a,b){ return a.y-b.y; });
+
+    var MIN=vh*0.56, MAX=vh*1.02;
+    var out=[0], last=0, i=0, guard=0;
+    while(i<cand.length && guard++ < 4000){
+      var pick=-1, strong=-1;
+      for(var j=i;j<cand.length;j++){
+        var dy=cand[j].y-last;
+        if(dy<MIN) continue;
+        if(dy>MAX) break;
+        if(pick<0) pick=j;
+        if(cand[j].s && strong<0){ strong=j; break; }
+      }
+      var ch = strong>=0 ? strong : pick;
+      if(ch>=0){ last=cand[ch].y; out.push(last); i=ch+1; continue; }
+      var nxt=-1;
+      for(var j2=i;j2<cand.length;j2++){ if(cand[j2].y-last>MAX){ nxt=j2; break; } }
+      if(nxt<0) break;
+      var gap=cand[nxt].y-last, n=Math.ceil(gap/MAX);
+      for(var k=1;k<=n;k++) out.push(Math.round(last+gap*k/n));
+      last=cand[nxt].y; i=nxt+1;
+    }
+    if(out[out.length-1] < max-40) out.push(max);
+    stops=out.filter(function(v,ix){ return ix===0 || v-out[ix-1] > 60; });
   }
 
   function nearest(y){
@@ -3574,15 +3713,19 @@ setTimeout(function(){
   function glide(to){
     var from=window.scrollY, dist=to-from;
     if(Math.abs(dist)<2) return;
-    var dur=Math.min(900, Math.max(420, Math.abs(dist)*0.75));
+    var dur=Math.min(820, Math.max(520, 360 + Math.abs(dist)*0.34));
     var t0=performance.now();
     locked=true; cancelAnimationFrame(animId);
+    if(window.__ss) window.__ss.gliding=true;
     (function step(now){
       var t=Math.min(1,(now-t0)/dur);
       var e=t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;   /* 들어가고 나가는 가속 */
       window.scrollTo(0, from + dist*e);
-      if(t<1) animId=requestAnimationFrame(step);
-      else setTimeout(function(){ locked=false; cool=performance.now()+180; }, 60);
+      if(t<1){ animId=requestAnimationFrame(step); return; }
+      /* 칸에 멈췄다. 이제부터 글자가 올라온다. */
+      if(window.__ss) window.__ss.gliding=false;
+      if(window.__ssSettle) window.__ssSettle();
+      setTimeout(function(){ locked=false; cool=performance.now()+180; }, 60);
     })(performance.now());
   }
 
@@ -3631,6 +3774,9 @@ setTimeout(function(){
     btn.setAttribute('aria-pressed', on?'true':'false');
     btn.querySelector('.lbl').textContent = on ? '한 칸 스크롤 켜짐' : '자유 스크롤';
     root.classList.toggle('paging', on);
+    if(window.__ss){ window.__ss.paging = on; window.__ss.gliding = false; }
+    if(window.__ssReset) window.__ssReset();
+    else if(window.__ssTick) window.__ssTick();
   }
   if(btn){
     btn.addEventListener('click',function(){
