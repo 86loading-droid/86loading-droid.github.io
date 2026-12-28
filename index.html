@@ -1030,6 +1030,60 @@ img.ohero-ph{position:absolute;left:0;top:-10%;width:100%;height:120%;
 input[type=checkbox],input[type=radio]{width:24px;height:24px}
 .ct a,.contact-list a,a[href^="mailto:"],a[href^="tel:"]{
   display:inline-block;padding:5px 2px;min-height:26px;line-height:1.5}
+
+/* ============================================================
+   스크롤에 묶인 등장 — 매 프레임 값을 쓰므로 전환을 걸지 않는다
+   (부록 A 7항: 스크롤이 쓰는 속성에 transition 을 걸지 않는다)
+   ============================================================ */
+.scrub .rv{opacity:var(--rv,0);
+  transform:translate3d(0,calc((1 - var(--rv,0)) * 26px),0);
+  transition:none !important;transition-delay:0s !important;will-change:opacity,transform}
+.scrub .rv.is-in{opacity:var(--rv,0);transform:translate3d(0,calc((1 - var(--rv,0)) * 26px),0)}
+
+/* 도해 — 묶음마다 제 진행값을 읽는다.
+   낡은 is-in 끝상태 규칙이 특이도가 높아 그 체인을 그대로 덮어쓴다 */
+html.scrub.js .gapsvg.is-in .fillup,html.scrub .gapsvg.is-in .fillup{
+  opacity:var(--f2,0);transform:scaleX(calc(0.04 + var(--f2,0) * 0.96))}
+html.scrub.js .gapsvg.is-in .fillup-t,html.scrub .gapsvg.is-in .fillup-t{
+  transform:scaleY(calc(0.04 + var(--f2,0) * 0.96))}
+html.scrub.js .gapsvg.is-in .latelab,html.scrub .gapsvg.is-in .latelab{opacity:var(--fl,0)}
+html.scrub.js .fig svg.is-in .stepg{opacity:var(--f1,0);transform:translateY(calc((1 - var(--f1,0)) * 14px))}
+html.scrub.js .fig svg.is-in .s1{opacity:var(--f1,0);transform:translateY(calc((1 - var(--f1,0)) * 14px));transition-delay:0s}
+html.scrub.js .fig svg.is-in .s2{opacity:var(--f2,0);transform:translateY(calc((1 - var(--f2,0)) * 14px));transition-delay:0s}
+html.scrub.js .fig svg.is-in .s3{opacity:var(--f3,0);transform:translateY(calc((1 - var(--f3,0)) * 14px));transition-delay:0s}
+html.scrub.js .fig svg.is-in .s4{opacity:var(--f4,0);transform:translateY(calc((1 - var(--f4,0)) * 14px));transition-delay:0s}
+html.scrub.js .fig svg.is-in .wipe{clip-path:inset(0 calc((1 - var(--fw,0)) * 100%) 0 0)}
+html.scrub.js .fig .is-in .riseup,html.scrub.js .fig svg.is-in .riseup{
+  opacity:var(--f1,0);transform:scaleY(calc(0.02 + var(--f1,0) * 0.98));transition-delay:0s}
+html.scrub.js .rv.is-in{opacity:var(--rv,0);transform:translate3d(0,calc((1 - var(--rv,0)) * 26px),0)}
+html.scrub.js .fig svg.rvsvg .wipe,html.scrub svg.rvsvg .wipe{
+  clip-path:inset(0 calc((1 - var(--fw,0)) * 100%) 0 0)}
+
+/* 도해 — 묶음마다 제 진행값을 읽는다 */
+.scrub svg.rvsvg .stepg{transition:none !important;transition-delay:0s !important}
+.scrub svg.rvsvg .fillup,.scrub svg.rvsvg .wipe,.scrub svg.rvsvg .latelab{
+  transition:none !important;transition-delay:0s !important}
+
+.scrub svg.rvsvg .s1{opacity:var(--f1,0);transform:translateY(calc((1 - var(--f1,0)) * 14px))}
+.scrub svg.rvsvg .s2{opacity:var(--f2,0);transform:translateY(calc((1 - var(--f2,0)) * 14px))}
+.scrub svg.rvsvg .s3{opacity:var(--f3,0);transform:translateY(calc((1 - var(--f3,0)) * 14px))}
+.scrub svg.rvsvg .s4{opacity:var(--f4,0);transform:translateY(calc((1 - var(--f4,0)) * 14px))}
+.scrub svg.rvsvg .stepg:not(.s1):not(.s2):not(.s3):not(.s4){
+  opacity:var(--f1,0);transform:translateY(calc((1 - var(--f1,0)) * 14px))}
+
+.scrub svg.rvsvg .fillup{opacity:var(--f2,0);
+  transform:scaleX(calc(0.04 + var(--f2,0) * 0.96))}
+.scrub svg.rvsvg .fillup-t{transform:scaleY(calc(0.04 + var(--f2,0) * 0.96))}
+.scrub svg.rvsvg .wipe{clip-path:inset(0 calc((1 - var(--fw,0)) * 100%) 0 0)}
+.scrub svg.rvsvg .latelab{opacity:var(--fl,0)}
+
+/* 모션 축소·스크립트 없음 — 처음부터 끝 상태 */
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv.is-in{opacity:1 !important;transform:none !important}
+  svg.rvsvg .stepg,svg.rvsvg .fillup,svg.rvsvg .latelab{opacity:1 !important;transform:none !important}
+  svg.rvsvg .wipe{clip-path:none !important}
+}
+.no-js .rv{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -3155,7 +3209,8 @@ setTimeout(function(){
 })();
 </script>
 <script>
-/* 조용한 등장 — 대상 지정과 관찰. 무대(#arc)와 첫 화면은 건드리지 않는다. */
+/* 등장과 도해 — 시간이 아니라 스크롤 위치에 묶는다.
+   내리면 천천히 차오르고, 올리면 같은 길로 되감긴다. */
 (function(){
   var d=document, root=d.documentElement;
   if(!root.classList.contains('js')) root.classList.add('js');
@@ -3172,50 +3227,89 @@ setTimeout(function(){
     if(el.closest && el.closest('#arc')) return false;
     return true;
   });
-  if(!items.length) return;
+  var figs = [].slice.call(d.querySelectorAll('.rvsvg'));
 
-  /* 형제끼리 차례로 — 한 묶음 안에서만 늦춘다 */
+  function finish(){
+    items.forEach(function(el){ el.classList.add('is-in'); el.style.setProperty('--rv','1'); });
+    figs.forEach(function(f){
+      f.classList.add('is-in');
+      ['--f','--f1','--f2','--f3','--f4','--fw','--fl'].forEach(function(k){ f.style.setProperty(k,'1'); });
+    });
+  }
+
+  var reduce=false;
+  try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  if(reduce || !('IntersectionObserver' in window)){ finish(); return; }
+
+  root.classList.add('scrub');
+
+  /* 형제끼리 차례로 — 한 묶음 안에서 조금씩 늦게 시작한다 */
   var seen={}, n=0;
   items.forEach(function(el){
     var par=el.parentNode, key=par.__rvk||(par.__rvk='k'+(++n));
-    seen[key]=(seen[key]||0); 
-    if(seen[key]) el.style.setProperty('--i',Math.min(seen[key],5));
-    seen[key]++;
+    var k=(seen[key]||0); seen[key]=k+1;
+    el.__lag = Math.min(k,4)*0.09;      /* 한 칸에 9% 씩 늦게 */
     el.classList.add('rv');
   });
 
-  function showAll(){ items.forEach(function(el){el.classList.add('is-in');}); }
+  var live=[], raf=0, alive=false;
 
-  if(!('IntersectionObserver' in window)){ showAll(); return; }
+  function ease(t){ return t<=0?0 : t>=1?1 : 1-Math.pow(1-t,3); }
+  function span(el, startAt, endAt){
+    /* startAt·endAt 은 창 높이에 대한 비율. 요소 윗변이 그 사이를 지나는 동안 0 → 1 */
+    var vh=window.innerHeight, r=el.getBoundingClientRect();
+    var a=vh*startAt, b=vh*endAt;
+    return (a - r.top) / (a - b);
+  }
 
-  var alive=false;
+  function draw(){
+    raf=0;
+    for(var i=0;i<live.length;i++){
+      var it=live[i], el=it.el;
+      if(it.fig){
+        /* 도해 — 한 그림 안에서 네 묶음이 차례로, 그 뒤에 띠와 설명이 온다 */
+        var f=ease(span(el,0.92,0.34));
+        el.style.setProperty('--f', f.toFixed(3));
+        el.style.setProperty('--f1', ease((f-0.00)/0.46).toFixed(3));
+        el.style.setProperty('--f2', ease((f-0.12)/0.46).toFixed(3));
+        el.style.setProperty('--f3', ease((f-0.24)/0.46).toFixed(3));
+        el.style.setProperty('--f4', ease((f-0.36)/0.46).toFixed(3));
+        el.style.setProperty('--fw', ease((f-0.10)/0.60).toFixed(3));
+        el.style.setProperty('--fl', ease((f-0.46)/0.46).toFixed(3));
+        if(f>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
+      } else {
+        var v=ease(span(el, 0.95 - el.__lag, 0.46 - el.__lag));
+        el.style.setProperty('--rv', v.toFixed(3));
+        if(v>0.02) el.classList.add('is-in'); else el.classList.remove('is-in');
+      }
+    }
+  }
+  function tick(){ if(!raf) raf=requestAnimationFrame(draw); }
+
+  var all = items.map(function(e){return {el:e,fig:false};})
+          .concat(figs.map(function(e){return {el:e,fig:true};}));
+  if(!all.length) return;
+
   var io=new IntersectionObserver(function(es){
     alive=true;
     for(var i=0;i<es.length;i++){
-      /* 올라가면 다시 접힌다 — 되돌아갈 때도 같은 등장을 본다 */
-      es[i].target.classList.toggle('is-in', es[i].isIntersecting);
+      var t=es[i].target, found=null;
+      for(var k=0;k<all.length;k++) if(all[k].el===t){ found=all[k]; break; }
+      if(!found) continue;
+      var at=live.indexOf(found);
+      if(es[i].isIntersecting){ if(at<0) live.push(found); }
+      else if(at>=0){ live.splice(at,1); }
     }
-  },{rootMargin:'0px 0px -8% 0px'});
+    tick();
+  },{rootMargin:'220px 0px 220px 0px'});
+  all.forEach(function(x){ io.observe(x.el); });
 
-  items.forEach(function(el){ io.observe(el); });
+  addEventListener('scroll',tick,{passive:true});
+  addEventListener('resize',tick,{passive:true});
+  tick();
 
   /* 관찰이 한 번도 작동하지 않으면 그때만 전부 보인다 */
-  setTimeout(function(){ if(!alive) showAll(); },2500);
-
-  /* 도해 자체가 차오르는 것들 — rv 로 숨기지 않고 is-in 만 붙인다 */
-  var figs=[].slice.call(d.querySelectorAll('.rvsvg'));
-  if(figs.length){
-    if(!('IntersectionObserver' in window)){
-      figs.forEach(function(f){f.classList.add('is-in');});
-    } else {
-      var fo=new IntersectionObserver(function(es){
-        for(var i=0;i<es.length;i++){
-          es[i].target.classList.toggle('is-in', es[i].isIntersecting);
-        }
-      },{rootMargin:'0px 0px -12% 0px'});
-      figs.forEach(function(f){fo.observe(f);});
-    }
-  }
+  setTimeout(function(){ if(!alive) finish(); },2500);
 })();
 </script>
 <script>
