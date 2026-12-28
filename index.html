@@ -3547,9 +3547,9 @@ setTimeout(function(){
       var r=sec.getBoundingClientRect(), top=r.top+window.scrollY, h=r.height;
       if(h<40) return;
       list.push(top);
-      if(h > vh*1.35){
-        var k=1, step=vh*0.88;
-        while(top + k*step < top + h - vh*0.55){ list.push(top + k*step); k++; }
+      if(h > vh*1.02){
+        var n=Math.ceil(h/(vh*0.85));
+        for(var k=1;k<n;k++){ list.push(top + h*k/n); }
       }
     });
     var max=d.body.scrollHeight-window.innerHeight;
