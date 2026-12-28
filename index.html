@@ -180,7 +180,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 section{padding:76px 0}
 .sec-head{max-width:720px;margin:0 0 40px}
 .sec-head.center{margin:0 auto 44px;text-align:center}
-.tag{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.tag{font-size:13px;font-weight:800;color:var(--accent-ink);letter-spacing:.06em;text-transform:uppercase}
 .sec-head h2{font-size:clamp(24px,3.1vw,34px);letter-spacing:-.035em;margin:10px 0 12px;font-weight:800;line-height:1.3}
 .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
 .grid{display:grid;gap:20px}
@@ -201,7 +201,7 @@ section{padding:76px 0}
 /* ---------- 원칙 ---------- */
 .principles{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pri{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:linear-gradient(180deg,#fbfdfd,#fff)}
-.pri .no{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.1em}
+.pri .no{font-size:12px;font-weight:800;color:var(--accent-ink);letter-spacing:.1em}
 .pri h3{font-size:18px;margin:8px 0 8px;letter-spacing:-.02em}
 .pri p{font-size:14.5px;color:var(--muted);margin:0}
 
@@ -421,7 +421,7 @@ footer a:hover{color:#fff}
 .emark{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.15);
   display:inline-flex;align-items:center;justify-content:center;flex:none}
 .etext b{display:block;color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.etext span{display:block;color:#A8CBF5;font-size:11.5px;font-weight:600;letter-spacing:.06em;margin-top:3px}
+.etext span{display:block;color:#D6E6FB;font-size:12px;font-weight:600;letter-spacing:.06em;margin-top:3px}
 
 .rail2::after{left:25%;right:25%}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
@@ -878,9 +878,7 @@ section[class*="band-"]{padding:88px 0}
    ============================================================ */
 .bleed{position:relative;overflow:hidden;height:clamp(300px,38vw,520px)}
 .bleed.tall{height:clamp(360px,50vw,660px)}
-.bleed-ph{position:absolute;left:0;right:0;top:-14%;bottom:-14%;
-  background-size:cover;background-position:center 46%;
-  will-change:transform;transform:translate3d(0,0,0)}
+/* .bleed-ph 는 img 로 바뀌었다 — 아래 img.bleed-ph 규칙을 쓴다 */
 @media(prefers-reduced-motion:reduce){.bleed-ph{top:0;bottom:0;transform:none !important}}
 .no-js .bleed-ph{top:0;bottom:0}
 section.lead-img{padding-top:0}
@@ -920,11 +918,7 @@ section.lead-img > .wrap{padding-top:clamp(44px,5.4vw,80px)}
    ============================================================ */
 .ohero{position:relative;overflow:hidden;display:flex;align-items:flex-end;
   height:calc(100svh - var(--topbars,104px));min-height:460px;margin-top:-1px}
-.ohero-ph{position:absolute;left:0;right:0;top:-10%;bottom:-10%;
-  background:url(img/01_intro.webp) center 42%/cover no-repeat;
-  will-change:transform;transform:translate3d(0,0,0)}
-.ohero-ph::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(23,40,60,.12) 0%,rgba(23,40,60,.10) 32%,rgba(23,40,60,.58) 68%,rgba(23,40,60,.88) 100%)}
+/* .ohero-ph 는 img 로 바뀌었다 — 아래 img.ohero-ph 와 .ohero::after 를 쓴다 */
 .ohero-tx{position:relative;z-index:1;width:100%;padding-bottom:clamp(44px,8vh,96px)}
 .ohero .eyebrow{background:rgba(255,255,255,.16);color:#FFD58A;backdrop-filter:blur(6px)}
 .ohero h1{font-size:clamp(28px,4.6vw,56px);line-height:1.16;letter-spacing:-.04em;
@@ -952,6 +946,90 @@ section.gapsec > .wrap{padding-top:clamp(48px,6vw,86px)}
   .ohero h1{font-size:clamp(25px,7.4vw,36px)}
   .ohero .lead{font-size:15px}
 }
+
+/* ============================================================
+   접근성 교정 — 대비, 터치 표적, 글자 크기
+   측정 근거: 부록 A 1·2·3·6 항
+   ============================================================ */
+:root{
+  --accent-ink:#8A5B00;   /* 밝은 바탕 위 앰버 글자 — 크림 5.46:1 · 흰색 5.87:1 */
+}
+/* 어두운 띠 위에서는 원래 앰버가 대비를 넘으므로 되돌린다 */
+.band-ink .tag,.band-cobalt .tag,.tools .tag,.arc .tag{color:#F3C25C}
+.band-amber .tag{color:#3A2600}
+
+/* 흘러가는 큰 글자 — 앰버 띠 위 흰색은 2.55:1 이라 못 쓴다 */
+.flow.band-amber .flow-in span{color:#2A1C00}
+.flow.band-amber .flow-in span i:nth-child(even){color:#6B4500}
+.flow.band-ink .flow-in span{color:#1E3A5F}
+.flow.band-ink .flow-in span i:nth-child(even){color:#C98A12}
+
+/* 작은 글자 바닥 — 12px 미만을 없앤다 */
+.ribbon{font-size:12px}
+.svcitem p,.ill-cap,.cpart{font-size:12.5px}
+.level,.who,.meta .chip{font-size:12.5px}
+
+/* 터치 표적 — 웹 최소 24×24 CSS px (WCAG 2.2 AA) */
+footer a{display:inline-block;padding:5px 2px;min-height:24px;line-height:1.5}
+.contact-list a,.ct a{display:inline-block;padding:4px 0;min-height:24px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--brand);
+  margin:0;flex:none;cursor:pointer}
+.cks label,.chk label,label.ck{display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer}
+@media(max-width:820px){
+  footer a{padding:8px 2px;min-height:34px}
+}
+
+/* 양식 — 필수 표시와 입력 높이 */
+.field label .req{color:#B3261E;margin-left:3px;font-weight:800}
+.field input,.field select,.field textarea{min-height:44px}
+.field textarea{min-height:88px}
+
+/* ============================================================
+   접근성 2차 — 남은 실제 대비 실패와 10~11px 글자
+   ============================================================ */
+/* 연한 하늘 띠 위의 앰버 STEP 라벨 1.91:1 → 5.17:1 */
+.tl .when{color:var(--accent-ink)}
+/* 앰버 바탕 위의 흰 글자 2.17:1 → 6.51:1 */
+.btn-accent{background:var(--accent);color:#2A1C00}
+.btn-accent:hover{background:#F3B63A;color:#2A1C00}
+.ribbon{color:#2A1C00}
+.rl-badge{color:#fff;font-size:12px}
+/* 어두운 띠 위의 흘러가는 큰 글자 1.56:1 → 3.2:1 */
+.flow.band-ink .flow-in span{color:#3A66A0}
+
+/* 10~11px 글자를 12px 바닥으로 올린다 */
+.sample,.svcitem .nm,.cred li b,.arc-head .tag,.il1{font-size:12px}
+.hud .lab{font-size:12px}
+.person .tags span,.branch h3 .kd,.cpart,.ribbon{font-size:12px}
+.svcitem span{font-size:12.5px}
+.odown{font-size:12px}
+
+/* ============================================================
+   그림을 배경이 아니라 img 로 — 지연 로딩과 레이아웃 고정
+   ============================================================ */
+img.bleed-ph{position:absolute;left:0;top:-14%;width:100%;height:128%;
+  object-fit:cover;object-position:center 46%;display:block;
+  will-change:transform;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){img.bleed-ph{top:0;height:100%;transform:none !important}}
+.no-js img.bleed-ph{top:0;height:100%}
+
+img.ohero-ph{position:absolute;left:0;top:-10%;width:100%;height:120%;
+  object-fit:cover;object-position:center 42%;display:block;
+  will-change:transform;transform:translate3d(0,0,0)}
+.ohero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(23,40,60,.12) 0%,rgba(23,40,60,.10) 32%,rgba(23,40,60,.58) 68%,rgba(23,40,60,.88) 100%)}
+@media(prefers-reduced-motion:reduce){img.ohero-ph{top:0;height:100%;transform:none !important}}
+.no-js img.ohero-ph{top:0;height:100%}
+
+.strip i{position:relative;overflow:hidden}
+.strip i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%}
+
+/* ============================================================
+   남은 터치 표적 — 웹 최소 24×24 CSS px
+   ============================================================ */
+input[type=checkbox],input[type=radio]{width:24px;height:24px}
+.ct a,.contact-list a,a[href^="mailto:"],a[href^="tel:"]{
+  display:inline-block;padding:5px 2px;min-height:26px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1007,7 +1085,7 @@ section.gapsec > .wrap{padding-top:clamp(48px,6vw,86px)}
 
 <section class="gapsec band-cream" id="opening" aria-labelledby="opening-title">
   <div class="ohero">
-    <div class="ohero-ph" aria-hidden="true"></div>
+    <img class="ohero-ph" src="img/01_intro.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
     <div class="ohero-tx wrap">
       <span class="eyebrow">긍정적 행동지원(PBS) 이후의 공백기</span>
       <h1 id="opening-title">예방이 끝나는 자리에서<br><em>우리 연수가 시작합니다</em></h1>
@@ -1307,7 +1385,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 기관 소개 ===================== -->
 <section id="about" class="band-cream lead-img">
-  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/02_prevent.webp)"></div></div>
+  <div class="bleed tall"><img class="bleed-ph" src="img/02_prevent.webp" alt="교사가 눈높이로 앉아 아이와 조용히 대화하는 교실" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">About</span>
@@ -1618,7 +1696,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 교육 과정 ===================== -->
 <section id="programs" class="principles band-cream lead-img">
-  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/03_training.webp)"></div></div>
+  <div class="bleed tall"><img class="bleed-ph" src="img/03_training.webp" alt="성인 네 명이 매트 위에 서서 이탈 동작을 연습하는 연수 장면" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Programs</span>
@@ -1925,7 +2003,7 @@ LEE-HIDDEN-END -->
   </div>
 </section>
 <section id="therapy" class="band-white lead-img">
-  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/04_child.webp)"></div></div>
+  <div class="bleed"><img class="bleed-ph" src="img/04_child.webp" alt="낮은 책상에서 그림카드로 아이를 개별 지원하는 장면" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">For Children</span>
@@ -2119,7 +2197,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 로드맵 ===================== -->
 <section id="roadmap" class="band-sky lead-img">
-  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/09_complete.webp)"></div></div>
+  <div class="bleed"><img class="bleed-ph" src="img/09_complete.webp" alt="연수를 마친 교사들이 수료증을 받고 악수하는 장면" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap grid g2" style="align-items:start;gap:48px">
     <div>
       <div class="sec-head" style="margin-bottom:26px">
@@ -2187,12 +2265,12 @@ LEE-HIDDEN-END -->
         </svg>
       </div>
       <div class="timeline">
-        <div class="tl"><div class="when">STEP 1 · 신청</div><h4>사전 진단 설문</h4><p>기관의 도전행동 발생 양상과 현행 대응 절차를 점검해 필요한 단계를 제안합니다.</p></div>
-        <div class="tl"><div class="when">STEP 2 · 이론</div><h4>이론 6시간 · 4편</h4><p>행동의 기능, 진정 대화, 법령 위계와 제지의 요건, 기록 · 보고 체계를 다룹니다.</p></div>
-        <div class="tl"><div class="when">STEP 3 · 실기</div><h4>실기 6시간</h4><p>같은 등급의 이론을 이수한 사람만 참여합니다. 사례 기반으로 반복 훈련하고 개인별 피드백을 제공합니다.</p></div>
-        <div class="tl"><div class="when">STEP 4 · 평가</div><h4>필기 평가 + 실연 관찰</h4><p>등급별 필기 평가와 체크리스트 기반 실연 관찰을 모두 통과해야 수료합니다.</p></div>
-        <div class="tl"><div class="when">STEP 5 · 현장 적용</div><h4>기관 절차 문서화</h4><p>개별 위기관리계획 서식과 사건 보고 체계를 현장에 이식합니다.</p></div>
-        <div class="tl" style="margin-bottom:0"><div class="when">STEP 6 · 다음 등급</div><h4>상위 등급 또는 전문과정</h4><p>등급은 건너뛰지 않습니다. 축적된 사건 데이터를 함께 검토하며 다음 단계를 설계합니다.</p></div>
+        <div class="tl"><div class="when">STEP 1 · 신청</div><h3 class="lv3">사전 진단 설문</h3><p>기관의 도전행동 발생 양상과 현행 대응 절차를 점검해 필요한 단계를 제안합니다.</p></div>
+        <div class="tl"><div class="when">STEP 2 · 이론</div><h3 class="lv3">이론 6시간 · 4편</h3><p>행동의 기능, 진정 대화, 법령 위계와 제지의 요건, 기록 · 보고 체계를 다룹니다.</p></div>
+        <div class="tl"><div class="when">STEP 3 · 실기</div><h3 class="lv3">실기 6시간</h3><p>같은 등급의 이론을 이수한 사람만 참여합니다. 사례 기반으로 반복 훈련하고 개인별 피드백을 제공합니다.</p></div>
+        <div class="tl"><div class="when">STEP 4 · 평가</div><h3 class="lv3">필기 평가 + 실연 관찰</h3><p>등급별 필기 평가와 체크리스트 기반 실연 관찰을 모두 통과해야 수료합니다.</p></div>
+        <div class="tl"><div class="when">STEP 5 · 현장 적용</div><h3 class="lv3">기관 절차 문서화</h3><p>개별 위기관리계획 서식과 사건 보고 체계를 현장에 이식합니다.</p></div>
+        <div class="tl" style="margin-bottom:0"><div class="when">STEP 6 · 다음 등급</div><h3 class="lv3">상위 등급 또는 전문과정</h3><p>등급은 건너뛰지 않습니다. 축적된 사건 데이터를 함께 검토하며 다음 단계를 설계합니다.</p></div>
       </div>
     </div>
 
@@ -2223,7 +2301,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 도구 ===================== -->
 <section id="tools" class="tools band-ink lead-img">
-  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/05_record.webp)"></div></div>
+  <div class="bleed"><img class="bleed-ph" src="img/05_record.webp" alt="방과 후 빈 교실에서 교사가 보고서를 작성하는 장면" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head center">
       <span class="tag">Tools</span>
@@ -2291,10 +2369,10 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 법·윤리 ===================== -->
 <section class="strip" aria-hidden="true">
-  <i style="background-image:url(img/02_prevent.webp)"></i>
-  <i style="background-image:url(img/03_training.webp)"></i>
-  <i style="background-image:url(img/04_child.webp)"></i>
-  <i style="background-image:url(img/09_complete.webp)"></i>
+  <i><img src="img/02_prevent.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></i>
+  <i><img src="img/03_training.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></i>
+  <i><img src="img/04_child.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></i>
+  <i><img src="img/09_complete.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></i>
 </section>
 <section class="flow band-amber" aria-hidden="true">
   <div class="flow-in">
@@ -2303,7 +2381,7 @@ LEE-HIDDEN-END -->
   </div>
 </section>
 <section id="legal" class="band-cream lead-img">
-  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/06_legal.webp)"></div></div>
+  <div class="bleed tall"><img class="bleed-ph" src="img/06_legal.webp" alt="책상 위에 펼쳐진 법령집과 서류, 안경과 만년필" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Legal &amp; Ethics</span>
@@ -2474,7 +2552,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== 자료실 ===================== -->
 <section id="library" class="principles band-white lead-img">
-  <div class="bleed tall" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/08_library.webp)"></div></div>
+  <div class="bleed tall"><img class="bleed-ph" src="img/08_library.webp" alt="서류철과 책이 가지런히 꽂힌 자료실 서가" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">Library</span>
@@ -2486,7 +2564,7 @@ LEE-HIDDEN-END -->
       <article class="res">
         <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></div>
         <div class="body">
-          <h4>개별 위기관리계획 서식</h4>
+          <h3 class="lv3">개별 위기관리계획 서식</h3>
           <p>학생별 조기 신호, 위기 발달 5단계 대응, 신체적 개입 허용 범위와 금지 사항, 역할 분담, 사후 절차까지 10개 항목으로 구성했습니다. 장애 유형, 행동 강도, 허용 절차 등은 드롭다운으로 선택합니다.</p>
           <div class="dls"><span class="fmt">엑셀 · 워드</span><a class="dl" href="#member">자료 신청</a></div>
         </div>
@@ -2494,7 +2572,7 @@ LEE-HIDDEN-END -->
       <article class="res">
         <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></div>
         <div class="body">
-          <h4>사건 보고서 서식</h4>
+          <h3 class="lv3">사건 보고서 서식</h3>
           <p>발생 경과, 시도한 비신체적 대응, 개입 시각과 참여 인원, 부상 여부, 보호자 통지까지 8개 항목으로 기록합니다. 계획상 허용 시간을 넣으면 초과 여부가 자동으로 판정됩니다.</p>
           <div class="dls"><span class="fmt">엑셀</span><a class="dl" href="#member">자료 신청</a></div>
         </div>
@@ -2502,7 +2580,7 @@ LEE-HIDDEN-END -->
       <article class="res">
         <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h3"/></svg></div>
         <div class="body">
-          <h4>사후 디브리핑 기록지</h4>
+          <h3 class="lv3">사후 디브리핑 기록지</h3>
           <p>시간순 사실 확인, 어느 단계에서 위기를 인지했는지, 시도한 전략과 그 효과, 교직원 정서 부담까지 8개 항목으로 기록합니다. 개입 지속시간은 시작·종료 시각을 넣으면 자동 계산됩니다.</p>
           <div class="dls"><span class="fmt">엑셀</span><a class="dl" href="#member">자료 신청</a></div>
         </div>
@@ -2510,7 +2588,7 @@ LEE-HIDDEN-END -->
       <article class="res">
         <div class="ico amber" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
         <div class="body">
-          <h4>법령 핵심 요약</h4>
+          <h3 class="lv3">법령 핵심 요약</h3>
           <p>초·중등교육법 제20조의2에서 시행령 제40조의3, 학생생활지도 고시로 이어지는 법령 위계를 조문 단위로 정리했습니다. 제지의 다섯 가지 요건, 특수교육대상자에게 추가로 적용되는 규범, 어떤 경우에도 금지되는 것, 개입 이후의 시간표를 표로 담았습니다. 2026년 9월 국가법령정보센터 원문 대조본입니다.</p>
           <div class="dls"><span class="fmt">워드 · PDF · 3쪽</span><a class="dl" href="#member">자료 신청</a></div>
         </div>
@@ -2555,12 +2633,12 @@ LEE-HIDDEN-END -->
       <form id="memberForm" onsubmit="return submitMember(event)">
         <input type="hidden" name="요청유형" value="자료실 이용 신청">
         <div class="two">
-          <div class="field"><label for="m_name">성명</label><input id="m_name" name="성명" required placeholder="홍길동"></div>
-          <div class="field"><label for="m_org">소속 기관</label><input id="m_org" name="소속기관" required placeholder="○○특수학교"></div>
+          <div class="field"><label for="m_name">성명<span class="req" aria-hidden="true">*</span></label><input id="m_name" name="성명" required aria-required="true" autocomplete="name" placeholder="홍길동"></div>
+          <div class="field"><label for="m_org">소속 기관<span class="req" aria-hidden="true">*</span></label><input id="m_org" name="소속기관" required aria-required="true" autocomplete="organization" placeholder="○○특수학교"></div>
         </div>
         <div class="two">
-          <div class="field"><label for="m_role">직위 · 담당</label><input id="m_role" name="직위" required placeholder="특수교사 / 실무원 / 치료사 등"></div>
-          <div class="field"><label for="m_email">이메일</label><input id="m_email" name="이메일" type="email" required placeholder="name@school.kr"></div>
+          <div class="field"><label for="m_role">직위 · 담당<span class="req" aria-hidden="true">*</span></label><input id="m_role" name="직위" required aria-required="true" placeholder="특수교사 / 실무원 / 치료사 등"></div>
+          <div class="field"><label for="m_email">이메일<span class="req" aria-hidden="true">*</span></label><input id="m_email" name="이메일" type="email" required aria-required="true" autocomplete="email" placeholder="name@school.kr"></div>
         </div>
         <div class="two">
           <div class="field">
@@ -2573,7 +2651,7 @@ LEE-HIDDEN-END -->
               <option>기타</option>
             </select>
           </div>
-          <div class="field"><label for="m_phone">연락처 (선택)</label><input id="m_phone" name="연락처" placeholder="010-0000-0000"></div>
+          <div class="field"><label for="m_phone">연락처 (선택)</label><input id="m_phone" name="연락처" type="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
         </div>
         <div class="field">
           <label>필요한 서식 (해당하는 것을 모두 선택)</label>
@@ -2587,7 +2665,7 @@ LEE-HIDDEN-END -->
         <div class="field"><label for="m_note">추가로 알려주실 내용 (선택)</label><textarea id="m_note" name="비고" placeholder="현재 대응 절차, 도입 계획, 희망 일정 등"></textarea></div>
 
         <label class="agree" for="m_agree">
-          <input type="checkbox" id="m_agree" required>
+          <input type="checkbox" id="m_agree" required aria-required="true">
           <span>수집한 성명, 소속, 이메일, 연락처는 자료실 이용 승인과 자료 안내 목적으로만 사용하며, 승인 후 1년간 보관 후 파기합니다. 위 내용에 동의합니다.</span>
         </label>
 
@@ -2610,15 +2688,15 @@ LEE-HIDDEN-END -->
     <div class="grid g3">
       <a class="post" href="#contact">
         <div class="thumb t1">제지와 학대 사이,<br>판단 기준은 무엇인가</div>
-        <div class="pb"><span class="cat">법령 해설</span><h4>&lsquo;급박한 위해&rsquo;를 판단하는 네 가지 질문</h4><p>제지의 정당성을 사후에 설명할 수 있으려면 어떤 근거가 기록에 남아야 하는지 정리했습니다.</p><span class="date">발행 예정</span></div>
+        <div class="pb"><span class="cat">법령 해설</span><h3 class="lv3">&lsquo;급박한 위해&rsquo;를 판단하는 네 가지 질문</h3><p>제지의 정당성을 사후에 설명할 수 있으려면 어떤 근거가 기록에 남아야 하는지 정리했습니다.</p><span class="date">발행 예정</span></div>
       </a>
       <a class="post" href="#contact">
         <div class="thumb t2">개입을 줄이는 가장<br>효과적인 방법은 예방</div>
-        <div class="pb"><span class="cat">현장 실제</span><h4>등교 첫 30분이 하루의 위기 빈도를 바꾼다</h4><p>일과 예측성과 선행사건 조정만으로 개입 발생을 낮춘 학교 사례를 분석했습니다.</p><span class="date">발행 예정</span></div>
+        <div class="pb"><span class="cat">현장 실제</span><h3 class="lv3">등교 첫 30분이 하루의 위기 빈도를 바꾼다</h3><p>일과 예측성과 선행사건 조정만으로 개입 발생을 낮춘 학교 사례를 분석했습니다.</p><span class="date">발행 예정</span></div>
       </a>
       <a class="post" href="#contact">
         <div class="thumb t3">교사도 회복이<br>필요합니다</div>
-        <div class="pb"><span class="cat">교직원 지원</span><h4>사후 디브리핑, 반성문이 아니라 회복 절차입니다</h4><p>개입에 참여한 교직원의 정서적 소진을 다루는 디브리핑 운영 방법을 소개합니다.</p><span class="date">발행 예정</span></div>
+        <div class="pb"><span class="cat">교직원 지원</span><h3 class="lv3">사후 디브리핑, 반성문이 아니라 회복 절차입니다</h3><p>개입에 참여한 교직원의 정서적 소진을 다루는 디브리핑 운영 방법을 소개합니다.</p><span class="date">발행 예정</span></div>
       </a>
     </div>
   </div>
@@ -2786,7 +2864,7 @@ LEE-HIDDEN-END -->
 
 <!-- ===================== CTA + 문의 ===================== -->
 <section id="contact" class="band-amber lead-img">
-  <div class="bleed" role="img" aria-label=""><div class="bleed-ph" style="background-image:url(img/07_consult.webp)"></div></div>
+  <div class="bleed"><img class="bleed-ph" src="img/07_consult.webp" alt="두 사람이 책상을 사이에 두고 협력 상담을 하는 장면" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div class="cta">
       <h2>우리 기관에 맞는 대응 체계부터 점검해 보세요</h2>
@@ -2823,11 +2901,11 @@ LEE-HIDDEN-END -->
 
       <form class="form" id="form" method="POST" onsubmit="return handleSubmit(event)">
         <div class="two">
-          <div class="field"><label for="name">담당자 성함</label><input id="name" name="name" required placeholder="홍길동"></div>
-          <div class="field"><label for="org">기관명</label><input id="org" name="org" required placeholder="○○특수학교"></div>
+          <div class="field"><label for="name">담당자 성함</label><input id="name" name="name" required aria-required="true" placeholder="홍길동"></div>
+          <div class="field"><label for="org">기관명</label><input id="org" name="org" required aria-required="true" placeholder="○○특수학교"></div>
         </div>
         <div class="two">
-          <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" required placeholder="name@school.kr"></div>
+          <div class="field"><label for="email">이메일</label><input id="email" name="email" type="email" required aria-required="true" placeholder="name@school.kr" autocomplete="email"></div>
           <div class="field"><label for="phone">연락처</label><input id="phone" name="phone" placeholder="010-0000-0000"></div>
         </div>
         <div class="two">
@@ -2871,7 +2949,7 @@ LEE-HIDDEN-END -->
         <p style="margin:0;max-width:30em">예방을 먼저 가르치고, 개입을 마지막에 두는 근거기반 위기행동 대응 교육기관입니다.</p>
       </div>
       <div>
-        <h5>교육</h5>
+        <h3 class="lv3">교육</h3>
         <ul>
           <li><a href="#programs">초급 과정</a></li>
           <li><a href="#programs">중급 과정</a></li>
@@ -2881,7 +2959,7 @@ LEE-HIDDEN-END -->
         </ul>
       </div>
       <div>
-        <h5>자료</h5>
+        <h3 class="lv3">자료</h3>
         <ul>
           <li><a href="#library">서식 자료실</a></li>
           <li><a href="#member">자료실 이용 신청</a></li>
@@ -2890,7 +2968,7 @@ LEE-HIDDEN-END -->
         </ul>
       </div>
       <div>
-        <h5>기관</h5>
+        <h3 class="lv3">기관</h3>
         <ul>
           <li><a href="#about">기관 소개</a></li>
           <li><a href="#services">서비스 영역</a></li>
@@ -3196,7 +3274,7 @@ setTimeout(function(){
   var live=[], raf=0;
 
   function measure(el){
-    var ph=el.querySelector('.bleed-ph, .ohero-ph');
+    var ph=el.querySelector('img.bleed-ph, img.ohero-ph, .bleed-ph, .ohero-ph');
     if(!ph) return null;
     return {el:el, ph:ph, span:0, top:0, h:0};
   }
